@@ -216,3 +216,12 @@ test("the starter drills come back when asked, without doubles", async ({ page }
   await page.getByRole("button", { name: "Add starter drills" }).click()
   await expect(page.getByRole("listitem")).toHaveCount(10)
 })
+
+test("an impatient double click makes only one copy", async ({ page }) => {
+  await page.goto("./#/drills")
+  await page.getByRole("link", { name: /Short draw/ }).click()
+  await page.getByRole("button", { name: "Duplicate" }).dblclick()
+  await expect(page.getByRole("heading", { name: "Short draw (copy)" })).toBeVisible()
+  await page.getByRole("link", { name: "All drills" }).click()
+  await expect(page.getByRole("listitem")).toHaveCount(11)
+})

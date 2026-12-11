@@ -49,6 +49,12 @@ describe("recommended shots", () => {
     expect(suggest(hidden)).toMatchObject({ kind: "kick", railsBeforeContact: 1, plan: [] })
   })
 
+  it("calls a kick across to a ball frozen on the cue ball's own rail a one-rail kick", () => {
+    const s = suggest(layout({ cue: [-CENTRE_LIMIT_X, 0.487], 2: [-CENTRE_LIMIT_X, -0.3], 8: [-CENTRE_LIMIT_X, 0.356] }))
+    expect(s.kind).toBe("kick")
+    expect(s.railsBeforeContact).toBe(1)
+  })
+
   it("hidden ball with the one-rail routes shut: finds a two-rail kick", () => {
     expect(suggest(exampleNamed("Two-rail kick, both simple rails shut off"))).toMatchObject({
       kind: "kick",

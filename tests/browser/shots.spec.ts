@@ -108,3 +108,15 @@ test("keyboard moves and removes a ball", async ({ page }) => {
   await page.keyboard.press("Delete")
   expect((await keptLayout(page)).balls).toEqual([])
 })
+
+test("a phone on its side shows the answer next to the table", async ({ page }) => {
+  await page.setViewportSize({ width: 740, height: 360 })
+  await page.goto("./")
+  await putBall(page, "cue", { x: 0, y: -0.1 })
+  await putBall(page, 1, { x: 0.7, y: 0.2 })
+  await page.getByRole("button", { name: "Suggest a shot" }).click()
+  await expect(page.getByTestId("advice")).toBeVisible()
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect(table(page)).toBeInViewport({ ratio: 1 })
+  await expect(page.getByTestId("advice").getByRole("heading")).toBeInViewport()
+})

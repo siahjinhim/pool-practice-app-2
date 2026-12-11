@@ -724,7 +724,7 @@ legend {
     padding: 12px 16px;
   }
 }
-@media (max-width: 720px) {
+@media (max-width: 720px) and (orientation: portrait) {
   body {
     padding-bottom: calc(var(--nav) + env(safe-area-inset-bottom));
   }
@@ -795,6 +795,28 @@ legend {
 .layout-editor[data-orientation="portrait"] .table {
   width: min(100%, calc((100dvh - 212px) * 0.546));
   min-width: 260px;
+}
+
+/* A phone on its side: keep the table and the answer next to each other. */
+@media (max-width: 1000px) and (max-height: 520px) and (orientation: landscape) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 40%);
+    gap: 10px;
+    padding: 8px;
+  }
+  .panel {
+    padding: 12px;
+  }
+  .stage:has(.pictures) {
+    display: grid;
+  }
+  .table {
+    width: min(100%, calc((100dvh - var(--nav) - 16px) * 1.83));
+    min-width: 0;
+  }
+  .brand {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

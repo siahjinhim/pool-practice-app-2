@@ -15,13 +15,15 @@ type Props = {
   store: DrillStore
   /** Run a change, then reload. Problems are shown by the page around this one. */
   act: (work: () => Promise<void>) => Promise<boolean>
+  /** A copy is being made. */
+  adding: boolean
   onDuplicate: () => void
   onDelete: () => void
   onExport: () => void
   onOpenInShotHelper: () => void
 }
 
-export function DrillView({ drill, attempts, store, act, onDuplicate, onDelete, onExport, onOpenInShotHelper }: Props) {
+export function DrillView({ drill, attempts, store, act, adding, onDuplicate, onDelete, onExport, onOpenInShotHelper }: Props) {
   const orientation = useOrientation()
   const [confirming, setConfirming] = useState(false)
   /** What was just chosen, shown until the club's server has answered. */
@@ -60,8 +62,8 @@ export function DrillView({ drill, attempts, store, act, onDuplicate, onDelete, 
               Edit
             </a>
           )}
-          <button type="button" onClick={onDuplicate}>
-            {drill.mine ? "Duplicate" : "Make my own copy"}
+          <button type="button" disabled={adding} onClick={onDuplicate}>
+            {adding ? "Copying…" : drill.mine ? "Duplicate" : "Make my own copy"}
           </button>
           {drill.mine && (
             <button type="button" onClick={onExport}>

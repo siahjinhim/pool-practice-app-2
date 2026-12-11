@@ -115,12 +115,15 @@ function sweepKicks(layout: Layout, target: ObjectBallId, strike: CueStrike): Sw
   let current: Sweep | null = null
   for (let i = 0; i < 720; i++) {
     const aimAngle = i * STEP
-    let rails = 0
+    let touches = 0
+    // A ball frozen to a rail is met at the same moment as that rail, so one touch more than two may still be a two-rail kick.
     const shot = simulate(layout, strike, aimAngle, {
       recordPaths: false,
-      stopWhen: (e) => e.kind !== "rail" || ++rails > 2,
+      stopWhen: (e) => e.kind !== "rail" || ++touches > 3,
     })
-    const route = cueBallRails(shot).before.join("-")
+    const { before } = cueBallRails(shot)
+    const rails = before.length
+    const route = before.join("-")
     const works = firstBallHit(shot) === target && (rails === 1 || rails === 2)
     if (!works) current = null
     else if (current && current.route === route) current.angles.push(aimAngle)

@@ -9,6 +9,8 @@ type Props = {
   attempts: Attempt[]
   filter: DrillFilter
   onFilter: (filter: DrillFilter) => void
+  /** Drills are being added. */
+  adding: boolean
   onImport: (file: File) => Promise<void>
   onExport: () => Promise<void>
   onAddStarters: () => Promise<void>
@@ -17,7 +19,7 @@ type Props = {
 
 type Whose = "all" | "mine" | "favourites" | "club"
 
-export function DrillList({ drills, attempts, filter, onFilter, onImport, onExport, onAddStarters, shared }: Props) {
+export function DrillList({ drills, attempts, filter, onFilter, adding, onImport, onExport, onAddStarters, shared }: Props) {
   const file = useRef<HTMLInputElement>(null)
   const [whose, setWhose] = useState<Whose>("all")
   const tags = [...new Set(drills.flatMap((d) => d.tags))].sort()
@@ -33,13 +35,13 @@ export function DrillList({ drills, attempts, filter, onFilter, onImport, onExpo
           <a className="button primary" href="#/drills/new">
             New drill
           </a>
-          <button type="button" onClick={() => file.current?.click()}>
-            Import
+          <button type="button" disabled={adding} onClick={() => file.current?.click()}>
+            {adding ? "Adding…" : "Import"}
           </button>
           <button type="button" disabled={!drills.some((d) => d.mine)} onClick={() => void onExport()}>
             Export my drills
           </button>
-          <button type="button" onClick={() => void onAddStarters()}>
+          <button type="button" disabled={adding} onClick={() => void onAddStarters()}>
             Add starter drills
           </button>
           <input

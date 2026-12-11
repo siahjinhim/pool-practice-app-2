@@ -34,6 +34,7 @@ export function DrillsPage({ store, route, go, onOpenLayout }: Props) {
   const [message, setMessage] = useState<Message | null>(null)
   const [filter, setFilter] = useState(EVERYTHING)
   const [fresh] = useState(newDrill)
+  const [adding, setAdding] = useState(false)
 
   useEffect(() => {
     let current = true
@@ -59,6 +60,13 @@ export function DrillsPage({ store, route, go, onOpenLayout }: Props) {
     }
     await load().catch((cause: unknown) => setMessage({ kind: "bad", text: problemText(cause) }))
     return worked
+  }
+  /** Add drills, once, however often the button is pressed meanwhile. */
+  const add = async (work: () => Promise<void>): Promise<void> => {
+    if (adding) return
+    setAdding(true)
+    await act(work)
+    setAdding(false)
   }
   const say = (text: string): void => setMessage({ kind: "good", text })
 
@@ -92,8 +100,9 @@ export function DrillsPage({ store, route, go, onOpenLayout }: Props) {
           filter={filter}
           onFilter={setFilter}
           shared={store.sharing !== null}
+          adding={adding}
           onImport={async (file) => {
-            await act(async () => {
+            await add(async () => {
               if (file.size > LARGEST_IMPORT) throw new Error("That file is too large to be a drill export.")
               const result = await importDrills(store, readDrillFile(await file.text()))
               say(`Added ${result.added} drill${result.added === 1 ? "" : "s"}. ${result.alreadyHere} already here.`)
@@ -106,7 +115,7 @@ export function DrillsPage({ store, route, go, onOpenLayout }: Props) {
             })
           }}
           onAddStarters={async () => {
-            await act(async () => {
+            await add(async () => {
               const added = await addStarterDrills(store)
               say(added === 0 ? "You already have all the starter drills." : `Added ${added} starter drills.`)
             })
@@ -139,8 +148,9 @@ export function DrillsPage({ store, route, go, onOpenLayout }: Props) {
           onExport={() =>
             void act(async () => download(datedName("pool-drill"), await exportDrills(store, [drill])))
           }
+          adding={adding}
           onDuplicate={() =>
-            void act(async () => {
+            void add(async () => {
               const copy = copyOfDrill(plainDrill(drill))
               await store.saveDrill(copy)
               await copyPictures(store, drill.id, copy.id)

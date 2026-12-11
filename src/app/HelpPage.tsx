@@ -38,6 +38,20 @@ export function HelpPage() {
           ))}
         </tbody>
       </table>
+      <h2>Copy a table from a photo</h2>
+      <ol>
+        <li>On the shot helper page, press Copy a table from a photo, then take or choose one.</li>
+        <li>Say whether you stood at an end or a side of the table.</li>
+        <li>Tap the four corner pockets in the order shown.</li>
+        <li>Tap where each ball touches the cloth, then choose its number. The magnifier helps you to be exact.</li>
+        <li>Drag any ball that landed in the wrong place.</li>
+      </ol>
+      <p>The photo stays on your device unless you choose to attach it to a drill.</p>
+      <h2>Drills</h2>
+      <p>
+        A drill holds the balls, your drawn paths, target zones, notes and a goal such as 7 out of 10. Open a drill to log
+        each practice and see your history. Open in shot helper puts the same balls on the shot helper&apos;s table.
+      </p>
       <h2>Your data</h2>
       <p>
         Without an account, drills, pictures and practice history stay in this browser on this device. Clearing the browser&apos;s
