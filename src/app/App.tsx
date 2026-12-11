@@ -11,6 +11,7 @@ import type { Layout } from "../table/layout"
 import { newId } from "../table/newId"
 import type { PreparedPicture } from "../table/preparePicture"
 import { keepCurrentLayout, loadCurrentLayout } from "../table/savedLayouts"
+import { showDate } from "../table/showDate"
 import { useHistory } from "../table/useHistory"
 import { TracePage } from "../trace/TracePage"
 import { HelpPage } from "./HelpPage"
@@ -47,7 +48,7 @@ export function App() {
 
   const saveTracedDrill = async (layout: Layout, photo: PreparedPicture | null): Promise<void> => {
     const now = new Date()
-    const drill = newDrill({ name: `Table from a photo, ${now.toLocaleDateString()}`, drawing: { ...EMPTY_DRAWING, layout } })
+    const drill = newDrill({ name: `Table from a photo, ${showDate(now)}`, drawing: { ...EMPTY_DRAWING, layout } })
     await store.saveDrill(drill)
     if (photo) {
       const { picture, width, height } = photo

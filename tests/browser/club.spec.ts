@@ -62,6 +62,9 @@ test("the whole club story: invite, share, favourite, copy, unshare, back up and
   await adas.getByLabel("Google email address").fill("Cat@Example.com")
   await adas.getByRole("button", { name: "Invite", exact: true }).click()
   await expect(adas.getByRole("list", { name: "Waiting to join" })).toContainText("cat@example.com")
+  await adas.getByLabel("Google email address").fill("ben@example.com")
+  await adas.getByRole("button", { name: "Invite", exact: true }).click()
+  await expect(adas.getByRole("alert")).toHaveText("That person is already a member.")
 
   // Cat now gets in, sees only the shared drill, favourites it, logs practice and copies it.
   await cats.getByRole("link", { name: "Club" }).click()

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react"
 import { newId } from "../table/newId"
+import { showDate } from "../table/showDate"
 import { StrikeDisplay } from "../table/StrikeDisplay"
 import { TableView } from "../table/TableView"
 import { useOrientation } from "../table/useOrientation"
@@ -195,7 +196,7 @@ function Practice({ drill, attempts, store, act }: { drill: Drill; attempts: Att
           {history.map((a) => (
             <li key={a.id}>
               <div className="history-row">
-                <time dateTime={a.at}>{new Date(a.at).toLocaleDateString()}</time>
+                <time dateTime={a.at}>{showDate(a.at)}</time>
                 <strong>
                   {a.successes}/{a.tries}
                   {reachedGoal(a, drill.goal) ? " ✓ goal" : ""}
@@ -203,7 +204,7 @@ function Practice({ drill, attempts, store, act }: { drill: Drill; attempts: Att
                 <button
                   type="button"
                   className="quiet"
-                  aria-label={`Delete the attempt of ${new Date(a.at).toLocaleDateString()}, ${a.successes} out of ${a.tries}`}
+                  aria-label={`Delete the attempt of ${showDate(a.at)}, ${a.successes} out of ${a.tries}`}
                   onClick={() => void act(() => store.deleteAttempt(a.id))}
                 >
                   Delete

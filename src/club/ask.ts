@@ -12,11 +12,13 @@ export async function ask<T>(question: PromiseLike<Answer<T>>): Promise<T> {
     throw new Error(OFFLINE, { cause })
   }
   if (answer.error === null) return answer.data as T
-  const { message } = answer.error
+  const { message, code } = answer.error
   if (/failed to fetch|networkerror|load failed/i.test(message)) throw new Error(OFFLINE)
   // A page instead of an answer comes from Supabase itself, for example while the project is paused.
   if (/^\s*<|not valid json|paused/i.test(message)) throw new Error(OFFLINE)
   if (/row-level security|permission denied/i.test(message)) throw new Error("You are not allowed to do that. Your membership may have ended.")
+  // Our own database functions explain themselves, for example "That person is already a member."
+  if (code === "P0001") throw new Error(message)
   throw new Error(`The club's server reported a problem: ${message}`)
 }
 
