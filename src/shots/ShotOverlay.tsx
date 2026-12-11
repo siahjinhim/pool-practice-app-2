@@ -2,13 +2,11 @@ import type { PathPoint, Simulation } from "../physics/simulate"
 import { BallShape } from "../table/BallShape"
 import { BALL_RADIUS, type Point } from "../table/geometry"
 import { ballPosition } from "../table/layout"
-import { MM, pathData, sx, sy } from "../table/svg"
+import { CUE_LINE as CUE, MM, OBJECT_LINE as OBJECT, pathData, sx, sy } from "../table/svg"
 import { firstContact } from "./judge"
 import type { PlanStep, Suggestion } from "./suggestion"
 
 const R = BALL_RADIUS * MM
-const CUE = "#fff8e6"
-const OBJECT = "#ffc94d"
 
 const railTouches = (shot: Simulation): Point[] =>
   shot.events.flatMap((e) => (e.kind !== "ball" && e.kind !== "pocketed" && e.ball === "cue" ? [e.at] : []))

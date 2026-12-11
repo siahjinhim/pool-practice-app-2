@@ -3,8 +3,8 @@ import type { Point } from "../table/geometry"
 import { ballPosition, isLegalLayout, objectBalls, type Layout, type ObjectBallId } from "../table/layout"
 import type { CueStrike } from "../table/strike"
 import { withHumanErrors } from "./errors"
-import { explainHit, explainKick, explainPlan, explainPot } from "./explain"
-import { firstContact, wasPocketed } from "./judge"
+import { explainPlan } from "./explain"
+import { firstContact } from "./judge"
 import { directAims, searchDirectHits, searchKicks, type HitCandidate } from "./kicks"
 import { landingArea } from "./landing"
 import { addErrorCost, FULL_GRID, QUICK_GRID, searchPots, type PotCandidate, type Run } from "./potSearch"
@@ -100,13 +100,13 @@ function potSuggestion(layout: Layout, targets: readonly ObjectBallId[], { pot, 
     layout,
     target,
     pocket: option.pocket,
+    cutDegrees: option.cutDegrees,
     strike,
     aimAngle,
     ghost: contactPoint(simulation, option.ghost),
     simulation,
     landing: landingFor(layout, strike, aimAngle, simulation),
     railsBeforeContact: 0,
-    reason: explainPot(pot, target, targets[1] ?? null),
     plan,
     planNote: explainPlan(targets, plan.length),
   }
@@ -126,7 +126,6 @@ function hitSuggestion(layout: Layout, target: ObjectBallId, kind: "kick" | "hit
     simulation,
     landing: landingFor(layout, strike, aimAngle, simulation),
     railsBeforeContact: rails,
-    reason: kind === "kick" ? explainKick(hit, target) : explainHit(target, wasPocketed(simulation, target)),
     plan: [],
     planNote: null,
   }

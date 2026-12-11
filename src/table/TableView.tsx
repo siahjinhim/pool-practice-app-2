@@ -51,17 +51,19 @@ type Props = {
   children?: ReactNode
   /** Give this to a pointer handler to turn screen positions into table positions. */
   surfaceRef?: Ref<SVGGElement>
+  ref?: Ref<SVGSVGElement>
 } & Omit<SVGProps<SVGSVGElement>, "orientation" | "children" | "ref">
 
 /** The empty table, to scale. Anything drawn inside uses the helpers in svg.ts. */
-export function TableView({ orientation = "landscape", label, children, surfaceRef, ...svg }: Props) {
+export function TableView({ orientation = "landscape", label, children, surfaceRef, ref, ...svg }: Props) {
   const portrait = orientation === "portrait"
   const { x, y } = OUTER
   return (
     <OrientationContext.Provider value={orientation}>
       <svg
         viewBox={portrait ? `${-y} ${-x} ${2 * y} ${2 * x}` : `${-x} ${-y} ${2 * x} ${2 * y}`}
-        role="img"
+        ref={ref}
+        role="group"
         aria-label={label}
         xmlns="http://www.w3.org/2000/svg"
         {...svg}

@@ -6,6 +6,11 @@ import type { Point } from "./geometry"
  * expects. Everything stored stays in metres.
  */
 export const MM = 1000
+
+/** Cue ball lines are cream and object ball lines are yellow, everywhere in the app. */
+export const CUE_LINE = "#fff8e6"
+export const OBJECT_LINE = "#ffc94d"
+
 export const sx = (p: Point): number => Math.round(p.x * MM * 10) / 10
 export const sy = (p: Point): number => Math.round(-p.y * MM * 10) / 10
 

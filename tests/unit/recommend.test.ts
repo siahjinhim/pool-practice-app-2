@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { EXAMPLE_LAYOUTS } from "../../scripts/shot-layouts"
 import { simulate } from "../../src/physics/simulate"
+import { explain } from "../../src/shots/explain"
 import { cueBallRails, isCleanPot, wasPocketed } from "../../src/shots/judge"
 import { directAims } from "../../src/shots/kicks"
 import { pocketWindow, potOptions } from "../../src/shots/pots"
@@ -98,7 +99,7 @@ describe("recommended shots", () => {
   it("reachable but not pottable: says so and offers a legal hit", () => {
     const s = suggest(exampleNamed("Seen but not pottable"))
     expect(s.kind).toBe("hit")
-    expect(s.reason).toContain("No good pot found")
+    expect(explain(s)).toContain("No good pot found")
   })
 
   it("fully boxed in: says nothing was found instead of inventing a shot", () => {

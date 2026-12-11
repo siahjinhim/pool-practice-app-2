@@ -11,14 +11,10 @@ export type PlanStep = {
   simulation: Simulation
 }
 
-export type Suggestion = {
-  /** "hit" is a legal hit only, used when the ball can be reached but not potted. */
-  kind: "pot" | "kick" | "hit"
+type Shot = {
   /** The layout this advice is for. */
   layout: Layout
   target: ObjectBallId
-  /** The pocket the target drops in. A kick or hit may drop it as a bonus. */
-  pocket: PocketId | null
   strike: CueStrike
   aimAngle: number
   ghost: Point
@@ -26,11 +22,15 @@ export type Suggestion = {
   /** Outline of where the cue ball is likely to stop. */
   landing: Point[]
   railsBeforeContact: number
-  reason: string
   /** Up to two later shots. */
   plan: PlanStep[]
   /** What to expect after this shot when there is no full plan. */
   planNote: string | null
 }
+
+export type PotSuggestion = Shot & { kind: "pot"; pocket: PocketId; cutDegrees: number }
+/** "hit" is a legal hit only, used when the ball can be reached but not potted. It may still drop a ball as a bonus. */
+export type HitSuggestion = Shot & { kind: "kick" | "hit"; pocket: PocketId | null }
+export type Suggestion = PotSuggestion | HitSuggestion
 
 export type Advice = { kind: "suggestion"; suggestion: Suggestion } | { kind: "none"; message: string }

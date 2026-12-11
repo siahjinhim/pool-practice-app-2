@@ -1,0 +1,1141 @@
+[
+ {
+  "version": 1,
+  "id": "00000000-0000-4000-8000-000000000001",
+  "name": "Short stop shot",
+  "instructions": "Pot the 1 in the corner and stop the cue ball dead where it hit.\n\nThe cue ball must slide, not roll, when it reaches the 1. Hit a little below centre. If it creeps forward, hit lower or a touch firmer. If it comes back, hit a little higher.",
+  "difficulty": "beginner",
+  "tags": [
+   "stop",
+   "cue ball control"
+  ],
+  "drawing": {
+   "layout": {
+    "balls": [
+     {
+      "id": 1,
+      "position": {
+       "x": 0.78,
+       "y": 0.2
+      }
+     },
+     {
+      "id": "cue",
+      "position": {
+       "x": 0.4,
+       "y": -0.13
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "starter-1",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": 0.78,
+       "y": 0.2
+      },
+      {
+       "x": 1.243,
+       "y": 0.607
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-2",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": 0.4,
+       "y": -0.13
+      },
+      {
+       "x": 0.738,
+       "y": 0.161
+      }
+     ],
+     "curved": false
+    }
+   ],
+   "zones": [
+    {
+     "id": "starter-3",
+     "centre": {
+      "x": 0.738,
+      "y": 0.161
+     },
+     "radius": 0.07
+    }
+   ],
+   "notes": []
+  },
+  "strike": {
+   "tipsRight": 0,
+   "tipsHigh": -1.5,
+   "power": 6
+  },
+  "goal": {
+   "successes": 7,
+   "tries": 10
+  },
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+ },
+ {
+  "version": 1,
+  "id": "00000000-0000-4000-8000-000000000002",
+  "name": "Long stop shot",
+  "instructions": "The same stop shot from further away. Over this distance the cue ball loses its back spin and starts to roll, so it needs a lower and firmer hit than the short one.\n\nKeep your cue as level as you can and stay down until the 1 drops.",
+  "difficulty": "intermediate",
+  "tags": [
+   "stop",
+   "cue ball control",
+   "long shot"
+  ],
+  "drawing": {
+   "layout": {
+    "balls": [
+     {
+      "id": 1,
+      "position": {
+       "x": 0.5,
+       "y": 0.05
+      }
+     },
+     {
+      "id": "cue",
+      "position": {
+       "x": -0.35,
+       "y": -0.55
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "starter-4",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": 0.5,
+       "y": 0.05
+      },
+      {
+       "x": 1.244,
+       "y": 0.607
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-5",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": -0.35,
+       "y": -0.55
+      },
+      {
+       "x": 0.454,
+       "y": 0.016
+      },
+      {
+       "x": 0.473,
+       "y": 0.012
+      }
+     ],
+     "curved": false
+    }
+   ],
+   "zones": [
+    {
+     "id": "starter-6",
+     "centre": {
+      "x": 0.473,
+      "y": 0.012
+     },
+     "radius": 0.08
+    }
+   ],
+   "notes": []
+  },
+  "strike": {
+   "tipsRight": 0,
+   "tipsHigh": -2,
+   "power": 6.5
+  },
+  "goal": {
+   "successes": 6,
+   "tries": 10
+  },
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+ },
+ {
+  "version": 1,
+  "id": "00000000-0000-4000-8000-000000000003",
+  "name": "Follow to the line",
+  "instructions": "Pot the 1 and roll the cue ball forward into the zone.\n\nHit above centre and let the cue ball roll. Use speed, not more spin, to change how far it goes.",
+  "difficulty": "beginner",
+  "tags": [
+   "follow",
+   "cue ball control"
+  ],
+  "drawing": {
+   "layout": {
+    "balls": [
+     {
+      "id": 1,
+      "position": {
+       "x": 0.1,
+       "y": -0.1
+      }
+     },
+     {
+      "id": "cue",
+      "position": {
+       "x": -0.3,
+       "y": -0.35
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "starter-7",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": 0.1,
+       "y": -0.1
+      },
+      {
+       "x": 1.245,
+       "y": 0.606
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-8",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": -0.3,
+       "y": -0.35
+      },
+      {
+       "x": 0.508,
+       "y": 0.168
+      }
+     ],
+     "curved": false
+    }
+   ],
+   "zones": [
+    {
+     "id": "starter-9",
+     "centre": {
+      "x": 0.508,
+      "y": 0.168
+     },
+     "radius": 0.1
+    }
+   ],
+   "notes": []
+  },
+  "strike": {
+   "tipsRight": 0,
+   "tipsHigh": 1,
+   "power": 4
+  },
+  "goal": {
+   "successes": 7,
+   "tries": 10
+  },
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+ },
+ {
+  "version": 1,
+  "id": "00000000-0000-4000-8000-000000000004",
+  "name": "Side pocket follow",
+  "instructions": "Pot the 1 in the side pocket with a slight cut and send the cue ball forward and across into the zone.\n\nWatch the cue ball bend forward after contact. That bend is the follow taking hold.",
+  "difficulty": "intermediate",
+  "tags": [
+   "follow",
+   "side pocket"
+  ],
+  "drawing": {
+   "layout": {
+    "balls": [
+     {
+      "id": 1,
+      "position": {
+       "x": -0.16,
+       "y": 0.18
+      }
+     },
+     {
+      "id": "cue",
+      "position": {
+       "x": -0.55,
+       "y": -0.3
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "starter-10",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": -0.16,
+       "y": 0.18
+      },
+      {
+       "x": -0.003,
+       "y": 0.641
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-11",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": -0.55,
+       "y": -0.3
+      },
+      {
+       "x": -0.177,
+       "y": 0.125
+      },
+      {
+       "x": -0.143,
+       "y": 0.128
+      },
+      {
+       "x": 0.612,
+       "y": 0.341
+      }
+     ],
+     "curved": false
+    }
+   ],
+   "zones": [
+    {
+     "id": "starter-12",
+     "centre": {
+      "x": 0.612,
+      "y": 0.341
+     },
+     "radius": 0.11
+    }
+   ],
+   "notes": []
+  },
+  "strike": {
+   "tipsRight": 0,
+   "tipsHigh": 1.5,
+   "power": 3
+  },
+  "goal": {
+   "successes": 6,
+   "tries": 10
+  },
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+ },
+ {
+  "version": 1,
+  "id": "00000000-0000-4000-8000-000000000005",
+  "name": "Short draw",
+  "instructions": "Pot the 1 and draw the cue ball back into the zone.\n\nHit low with a smooth stroke and a full follow-through. Do not jab. Start with the balls this close, because back spin wears off with distance.",
+  "difficulty": "beginner",
+  "tags": [
+   "draw",
+   "cue ball control"
+  ],
+  "drawing": {
+   "layout": {
+    "balls": [
+     {
+      "id": 1,
+      "position": {
+       "x": 0.82,
+       "y": 0.22
+      }
+     },
+     {
+      "id": "cue",
+      "position": {
+       "x": 0.55,
+       "y": -0.02
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "starter-13",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": 0.82,
+       "y": 0.22
+      },
+      {
+       "x": 1.243,
+       "y": 0.607
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-14",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": 0.55,
+       "y": -0.02
+      },
+      {
+       "x": 0.778,
+       "y": 0.181
+      },
+      {
+       "x": 0.573,
+       "y": -0.039
+      }
+     ],
+     "curved": false
+    }
+   ],
+   "zones": [
+    {
+     "id": "starter-15",
+     "centre": {
+      "x": 0.573,
+      "y": -0.039
+     },
+     "radius": 0.12
+    }
+   ],
+   "notes": []
+  },
+  "strike": {
+   "tipsRight": 0,
+   "tipsHigh": -2.5,
+   "power": 5.5
+  },
+  "goal": {
+   "successes": 6,
+   "tries": 10
+  },
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+ },
+ {
+  "version": 1,
+  "id": "00000000-0000-4000-8000-000000000006",
+  "name": "Draw back to the middle",
+  "instructions": "Pot the 1 and bring the cue ball back past where it started, towards the middle of the table.\n\nThis needs a low hit and a firm, loose stroke. If the 1 starts to miss, slow down and build the distance up over several sessions.",
+  "difficulty": "advanced",
+  "tags": [
+   "draw",
+   "cue ball control"
+  ],
+  "drawing": {
+   "layout": {
+    "balls": [
+     {
+      "id": 1,
+      "position": {
+       "x": 0.82,
+       "y": 0.22
+      }
+     },
+     {
+      "id": "cue",
+      "position": {
+       "x": 0.45,
+       "y": -0.1
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "starter-16",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": 0.82,
+       "y": 0.22
+      },
+      {
+       "x": 1.243,
+       "y": 0.607
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-17",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": 0.45,
+       "y": -0.1
+      },
+      {
+       "x": 0.778,
+       "y": 0.181
+      },
+      {
+       "x": 0.762,
+       "y": 0.152
+      },
+      {
+       "x": 0.207,
+       "y": -0.442
+      }
+     ],
+     "curved": false
+    }
+   ],
+   "zones": [
+    {
+     "id": "starter-18",
+     "centre": {
+      "x": 0.207,
+      "y": -0.442
+     },
+     "radius": 0.16
+    }
+   ],
+   "notes": []
+  },
+  "strike": {
+   "tipsRight": 0,
+   "tipsHigh": -3,
+   "power": 6
+  },
+  "goal": {
+   "successes": 5,
+   "tries": 10
+  },
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+ },
+ {
+  "version": 1,
+  "id": "00000000-0000-4000-8000-000000000007",
+  "name": "One rail and back out",
+  "instructions": "Pot the 1, let the cue ball hit the end rail once and finish in the zone.\n\nUse a natural rolling hit with no side spin. The cut angle does the work, so think about speed first.",
+  "difficulty": "beginner",
+  "tags": [
+   "position",
+   "one rail"
+  ],
+  "drawing": {
+   "layout": {
+    "balls": [
+     {
+      "id": 1,
+      "position": {
+       "x": 0.85,
+       "y": 0.25
+      }
+     },
+     {
+      "id": "cue",
+      "position": {
+       "x": 0.35,
+       "y": 0.1
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "starter-19",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": 0.85,
+       "y": 0.25
+      },
+      {
+       "x": 1.243,
+       "y": 0.607
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-20",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": 0.35,
+       "y": 0.1
+      },
+      {
+       "x": 0.808,
+       "y": 0.211
+      },
+      {
+       "x": 0.875,
+       "y": 0.17
+      },
+      {
+       "x": 1.241,
+       "y": 0.042
+      },
+      {
+       "x": 0.528,
+       "y": -0.273
+      }
+     ],
+     "curved": false
+    }
+   ],
+   "zones": [
+    {
+     "id": "starter-21",
+     "centre": {
+      "x": 0.528,
+      "y": -0.273
+     },
+     "radius": 0.14
+    }
+   ],
+   "notes": []
+  },
+  "strike": {
+   "tipsRight": 0,
+   "tipsHigh": 1,
+   "power": 4.5
+  },
+  "goal": {
+   "successes": 6,
+   "tries": 10
+  },
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+ },
+ {
+  "version": 1,
+  "id": "00000000-0000-4000-8000-000000000008",
+  "name": "Two rails to the middle",
+  "instructions": "Pot the 1 in the corner and send the cue ball off the end rail and the long rail, back to the middle of the table.\n\nThis is one of the most useful routes in 9-ball. Hit slightly above centre and let the rails bring the cue ball back. Change only the speed until it stops in the zone.",
+  "difficulty": "intermediate",
+  "tags": [
+   "position",
+   "two rails"
+  ],
+  "drawing": {
+   "layout": {
+    "balls": [
+     {
+      "id": 1,
+      "position": {
+       "x": -0.6,
+       "y": -0.05
+      }
+     },
+     {
+      "id": "cue",
+      "position": {
+       "x": 0,
+       "y": -0.1
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "starter-22",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": -0.6,
+       "y": -0.05
+      },
+      {
+       "x": -1.244,
+       "y": -0.607
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-23",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": 0,
+       "y": -0.1
+      },
+      {
+       "x": -0.558,
+       "y": -0.011
+      },
+      {
+       "x": -0.647,
+       "y": 0.064
+      },
+      {
+       "x": -1.241,
+       "y": 0.465
+      },
+      {
+       "x": -1.189,
+       "y": 0.501
+      },
+      {
+       "x": -1.077,
+       "y": 0.606
+      },
+      {
+       "x": 0.123,
+       "y": -0.045
+      }
+     ],
+     "curved": false
+    }
+   ],
+   "zones": [
+    {
+     "id": "starter-24",
+     "centre": {
+      "x": 0.123,
+      "y": -0.045
+     },
+     "radius": 0.16
+    }
+   ],
+   "notes": []
+  },
+  "strike": {
+   "tipsRight": 0,
+   "tipsHigh": 0.5,
+   "power": 5
+  },
+  "goal": {
+   "successes": 6,
+   "tries": 10
+  },
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+ },
+ {
+  "version": 1,
+  "id": "00000000-0000-4000-8000-000000000009",
+  "name": "Three-ball run-out, short routes",
+  "instructions": "Pot the 1, 2 and 3 in order without missing. Start with the cue ball where shown.\n\nThe zones show where the cue ball should stop after the first two shots. If you land outside a zone, play the best shot you have and keep going. The spin and power are for the first shot.",
+  "difficulty": "beginner",
+  "tags": [
+   "run-out",
+   "position"
+  ],
+  "drawing": {
+   "layout": {
+    "balls": [
+     {
+      "id": 1,
+      "position": {
+       "x": 0.75,
+       "y": 0.25
+      }
+     },
+     {
+      "id": 2,
+      "position": {
+       "x": 0.85,
+       "y": -0.3
+      }
+     },
+     {
+      "id": 3,
+      "position": {
+       "x": 0.3,
+       "y": -0.38
+      }
+     },
+     {
+      "id": "cue",
+      "position": {
+       "x": 0.25,
+       "y": -0.05
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "starter-25",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": 0.75,
+       "y": 0.25
+      },
+      {
+       "x": 1.244,
+       "y": 0.607
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-26",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": 0.25,
+       "y": -0.05
+      },
+      {
+       "x": 0.704,
+       "y": 0.216
+      },
+      {
+       "x": 0.725,
+       "y": 0.114
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-28",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": 0.85,
+       "y": -0.3
+      },
+      {
+       "x": 1.243,
+       "y": -0.608
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-29",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": 0.725,
+       "y": 0.114
+      },
+      {
+       "x": 0.804,
+       "y": -0.267
+      },
+      {
+       "x": 0.688,
+       "y": -0.606
+      },
+      {
+       "x": 0.545,
+       "y": -0.261
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-31",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": 0.3,
+       "y": -0.38
+      },
+      {
+       "x": 0.007,
+       "y": -0.641
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-32",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": 0.545,
+       "y": -0.261
+      },
+      {
+       "x": 0.342,
+       "y": -0.341
+      },
+      {
+       "x": -0.192,
+       "y": -0.23
+      }
+     ],
+     "curved": false
+    }
+   ],
+   "zones": [
+    {
+     "id": "starter-27",
+     "centre": {
+      "x": 0.725,
+      "y": 0.114
+     },
+     "radius": 0.12
+    },
+    {
+     "id": "starter-30",
+     "centre": {
+      "x": 0.545,
+      "y": -0.261
+     },
+     "radius": 0.12
+    }
+   ],
+   "notes": []
+  },
+  "strike": {
+   "tipsRight": 0,
+   "tipsHigh": -2,
+   "power": 6
+  },
+  "goal": {
+   "successes": 5,
+   "tries": 10
+  },
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+ },
+ {
+  "version": 1,
+  "id": "00000000-0000-4000-8000-000000000010",
+  "name": "Three-ball run-out, full table",
+  "instructions": "Pot the 1, 2 and 3 in order. Work from one end of the table to the other, with a soft first shot that rolls the cue ball to the middle.\n\nPlan all three shots before you bend down. The spin and power are for the first shot.",
+  "difficulty": "intermediate",
+  "tags": [
+   "run-out",
+   "position"
+  ],
+  "drawing": {
+   "layout": {
+    "balls": [
+     {
+      "id": 1,
+      "position": {
+       "x": 0.6,
+       "y": -0.1
+      }
+     },
+     {
+      "id": 2,
+      "position": {
+       "x": -0.1,
+       "y": 0.35
+      }
+     },
+     {
+      "id": 3,
+      "position": {
+       "x": -1,
+       "y": -0.15
+      }
+     },
+     {
+      "id": "cue",
+      "position": {
+       "x": 0.8,
+       "y": -0.25
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "starter-33",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": 0.6,
+       "y": -0.1
+      },
+      {
+       "x": 0.004,
+       "y": 0.641
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-34",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": 0.8,
+       "y": -0.25
+      },
+      {
+       "x": 0.635,
+       "y": -0.145
+      },
+      {
+       "x": 0.61,
+       "y": -0.151
+      },
+      {
+       "x": -0.026,
+       "y": -0.144
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-36",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": -0.1,
+       "y": 0.35
+      },
+      {
+       "x": -0.005,
+       "y": 0.641
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-37",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": -0.026,
+       "y": -0.144
+      },
+      {
+       "x": -0.119,
+       "y": 0.296
+      },
+      {
+       "x": -0.157,
+       "y": 0.321
+      },
+      {
+       "x": -0.442,
+       "y": 0.606
+      },
+      {
+       "x": -0.875,
+       "y": 0.331
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-39",
+     "ball": "object",
+     "style": "solid",
+     "points": [
+      {
+       "x": -1,
+       "y": -0.15
+      },
+      {
+       "x": -1.24,
+       "y": -0.61
+      }
+     ],
+     "curved": false
+    },
+    {
+     "id": "starter-40",
+     "ball": "cue",
+     "style": "dotted",
+     "points": [
+      {
+       "x": -0.875,
+       "y": 0.331
+      },
+      {
+       "x": -0.973,
+       "y": -0.1
+      },
+      {
+       "x": -0.866,
+       "y": -0.445
+      }
+     ],
+     "curved": false
+    }
+   ],
+   "zones": [
+    {
+     "id": "starter-35",
+     "centre": {
+      "x": -0.026,
+      "y": -0.144
+     },
+     "radius": 0.12
+    },
+    {
+     "id": "starter-38",
+     "centre": {
+      "x": -0.875,
+      "y": 0.331
+     },
+     "radius": 0.12
+    }
+   ],
+   "notes": []
+  },
+  "strike": {
+   "tipsRight": 0,
+   "tipsHigh": 1,
+   "power": 3
+  },
+  "goal": {
+   "successes": 4,
+   "tries": 10
+  },
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+ }
+]

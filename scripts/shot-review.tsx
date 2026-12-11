@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs"
 import { chromium } from "@playwright/test"
 import { renderToStaticMarkup } from "react-dom/server"
 import { cueBallRails } from "../src/shots/judge"
+import { explain } from "../src/shots/explain"
 import { recommend } from "../src/shots/recommend"
 import { ShotOverlay, StartingBalls } from "../src/shots/ShotOverlay"
 import { describePower, describeSpin } from "../src/table/strike"
@@ -44,7 +45,7 @@ for (const [i, { name, layout }] of EXAMPLE_LAYOUTS.entries()) {
     `- **Spin:** ${describeSpin(s.strike)}`,
     `- **Power:** ${describePower(s.strike.power)}`,
     `- **Cue ball rails after contact:** ${rails}`,
-    `- **Reason shown:** ${s.reason}`,
+    `- **Reason shown:** ${explain(s)}`,
     `- **Then:** ${s.plan.map((p) => `the ${p.target} in the ${p.pocket}`).join(", ") || "no plan"}${s.planNote ? `. ${s.planNote}` : ""}`,
   ]
   if (notes[name]) rows.push(`- **My check:** ${notes[name]}`)
