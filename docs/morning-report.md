@@ -12,7 +12,7 @@ On this computer, everything is already installed. Open this project's folder in
 npm.cmd run dev
 ```
 
-Open the address it prints, normally http://localhost:5173. Press Ctrl+C to stop it. For any other computer, follow the [README](../README.md).
+Open the address it prints. Use that exact address: your other project, `pool-practice-app`, was already running at http://localhost:5173, so this one started at http://localhost:5174. The page title of this one is "Pool Practice". Press Ctrl+C to stop it. For any other computer, follow the [README](../README.md).
 
 ## 2. What works, and how I checked it
 
@@ -21,12 +21,12 @@ Open the address it prints, normally http://localhost:5173. Press Ctrl+C to stop
 | Table: drag, tap, undo, frozen balls, saved layouts | Automatic tests, and screenshots at phone and computer sizes |
 | Shot helper: pots, one-rail and two-rail kicks, legal hits, "none found" | Every suggestion was simulated again on 2,400 random awkward tables. In the 600 I timed, half the answers took under 0.2 seconds, and the slowest about 1 second |
 | Physics rules in section 4.5 of your brief | 17 tests, all passing |
-| Drills: draw, save, find, practise, pictures, export, import | I built a whole drill by hand at both sizes, and tried damaged files and huge pictures |
+| Drills: draw, save, find, practise, pictures, export, import | A script clicked through making a whole drill at both sizes while I looked at the screenshots. I also tried damaged files and huge pictures |
 | Photo tracing from an end or a side | Generated photos where the right answer is known. Balls landed about 1 cm off in a typical case |
 | Club: invites, sharing, admin, backup, moving your drills | The real database rules ran on a real Postgres database, behind a stand-in for Supabase |
 | Installing, and opening without internet | Automatic tests in Chrome |
 
-From a fresh copy of the public repo, all 90 logic tests and 54 browser tests pass, along with the type checks, linting and the production build. I then ran four bug-hunting passes. The first two found six bugs, which I fixed and, where practical, covered with tests. The last two found nothing serious.
+From a fresh copy of the public repo, all 90 logic tests and 54 browser tests pass, along with the type checks, linting and the production build. I also ran four bug-hunting passes. The first two found six bugs, which I fixed and, where practical, covered with tests. The last two found nothing serious.
 
 ## 3. What doesn't work, is untested or is blocked
 
