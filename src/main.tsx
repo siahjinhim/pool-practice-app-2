@@ -10,3 +10,7 @@ createRoot(root).render(
     <App />
   </StrictMode>,
 )
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch((cause: unknown) => console.warn("The app will not open offline:", cause))
+}

@@ -21,6 +21,7 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
     },
   },
+  { files: ["src/app/serviceWorker.js"], languageOptions: { globals: { self: "readonly", caches: "readonly", fetch: "readonly", Response: "readonly", __FILES__: "readonly" } } },
   boundary(["src/table/**"], ["**/drills/**", "**/physics/**", "**/shots/**", "**/club/**", "**/trace/**"], "The shared table must not depend on any feature."),
   boundary(["src/drills/**"], ["**/physics/**", "**/shots/**"], "Drills must not depend on physics or shot advice."),
   boundary(["src/physics/**"], ["**/drills/**", "**/shots/**", "**/club/**", "**/trace/**"], "Physics must stay replaceable and know nothing about features."),
