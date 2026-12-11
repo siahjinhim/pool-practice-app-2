@@ -1,7 +1,7 @@
 /** A thin layer over IndexedDB, the browser's own storage. */
 const NAME = "pool-practice"
 const VERSION = 1
-export type StoreName = "drills" | "attempts" | "images" | "layouts" | "settings"
+export type StoreName = "drills" | "attempts" | "images" | "layouts"
 
 let opening: Promise<IDBDatabase> | null = null
 
@@ -11,7 +11,6 @@ function open(): Promise<IDBDatabase> {
     request.onupgradeneeded = () => {
       const db = request.result
       for (const store of ["drills", "attempts", "images", "layouts"]) db.createObjectStore(store, { keyPath: "id" })
-      db.createObjectStore("settings")
     }
     request.onsuccess = () => {
       // Let another tab upgrade the database instead of blocking it.
@@ -55,8 +54,8 @@ export async function transact<T>(
 export const readAll = (store: StoreName): Promise<unknown[]> =>
   transact<unknown[]>([store], "readonly", (s) => s(store).getAll())
 
-export async function write(store: StoreName, value: unknown, key?: string): Promise<void> {
-  await transact([store], "readwrite", (s) => s(store).put(value, key))
+export async function write(store: StoreName, value: unknown): Promise<void> {
+  await transact([store], "readwrite", (s) => s(store).put(value))
 }
 
 export async function remove(store: StoreName, key: string): Promise<void> {

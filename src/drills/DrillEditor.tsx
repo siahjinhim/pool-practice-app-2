@@ -22,6 +22,7 @@ import {
   type Handle,
   type Selection,
 } from "./drawing"
+import { readDrill } from "./parse"
 import { DIFFICULTIES, parseTags, type Drawing, type Drill, type DrillLine } from "./model"
 
 type ToolName = "balls" | "cue-line" | "object-line" | "zone" | "note" | "adjust"
@@ -144,7 +145,8 @@ export function DrillEditor({ drill: saved, isNew, onSave, onCancel }: Props) {
     setSaving(true)
     setProblem(null)
     try {
-      await onSave(drill)
+      // The same check as when it is opened again, so nothing is saved that could not be read back.
+      await onSave(readDrill(drill))
       clearDraft(draftKey)
     } catch (cause) {
       setProblem(cause instanceof Error ? cause.message : "The drill could not be saved.")

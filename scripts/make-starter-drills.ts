@@ -19,7 +19,7 @@ const layout = (balls: Partial<Record<BallId, readonly [number, number]>>): Layo
 
 const tidy = ({ x, y }: Point): Point => ({ x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000 })
 
-/** Keep only the points a path needs to stay within 6 mm of the simulated one. */
+/** Keep only the points a path needs to stay within 2 mm of the simulated one. */
 function simplify(path: readonly Point[]): Point[] {
   const first = path[0]
   const last = path.at(-1)
@@ -30,7 +30,7 @@ function simplify(path: readonly Point[]): Point[] {
     const gap = distanceToSegment(p, first, last)
     if (gap > worst) [worst, at] = [gap, i]
   })
-  if (worst < 0.006) return [first, last]
+  if (worst < 0.002) return [first, last]
   return [...simplify(path.slice(0, at + 1)).slice(0, -1), ...simplify(path.slice(at))]
 }
 

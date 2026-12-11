@@ -43,6 +43,12 @@ type Props = {
 const isOffTable = (p: Point): boolean =>
   Math.abs(p.x) > HALF_LENGTH + OFF_TABLE || Math.abs(p.y) > HALF_WIDTH + OFF_TABLE
 
+/** Drawings may reach the pockets and the wood, but not leave the picture. */
+const onWood = ({ x, y }: Point): Point => ({
+  x: Math.min(HALF_LENGTH + OFF_TABLE, Math.max(-HALF_LENGTH - OFF_TABLE, x)),
+  y: Math.min(HALF_WIDTH + OFF_TABLE, Math.max(-HALF_WIDTH - OFF_TABLE, y)),
+})
+
 /** The shared table with balls that can be dragged on, around and off. */
 export function LayoutEditor({ label, layout, onChange, balls, children, above, tool, actions }: Props) {
   const orientation = useOrientation()
@@ -105,7 +111,7 @@ export function LayoutEditor({ label, layout, onChange, balls, children, above, 
   const pressTable = (e: PointerEvent<SVGSVGElement>): void => {
     if (tool) {
       const at = toTable(e, false)
-      if (at && e.button === 0) tool.onPointerDown(at, e)
+      if (at && e.button === 0) tool.onPointerDown(onWood(at), e)
       return
     }
     const id = nearestBall(e)
@@ -158,12 +164,12 @@ export function LayoutEditor({ label, layout, onChange, balls, children, above, 
           onPointerDown={pressTable}
           onPointerMove={(e) => {
             const at = tool?.onPointerMove && toTable(e, false)
-            if (at) tool?.onPointerMove?.(at, e)
+            if (at) tool?.onPointerMove?.(onWood(at), e)
             else moveDrag(e)
           }}
           onPointerUp={(e) => {
             const at = tool?.onPointerUp && toTable(e, false)
-            if (at) tool?.onPointerUp?.(at, e)
+            if (at) tool?.onPointerUp?.(onWood(at), e)
             else endDrag(e)
           }}
           onPointerCancel={() => setDrag(null)}
