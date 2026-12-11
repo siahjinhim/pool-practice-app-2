@@ -15,7 +15,7 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "test:browser": "playwright test",
-    "shot-review": "tsx scripts/shot-review.ts",
+    "shot-review": "tsx scripts/shot-review.tsx",
     "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:browser"
   },
   "dependencies": {
