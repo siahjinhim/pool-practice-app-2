@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react"
+import { backFromSignIn } from "../club/client"
+import { ClubPage } from "../club/ClubPage"
+import { useClub } from "../club/useClub"
 import { DrillsPage } from "../drills/DrillsPage"
 import { localStore } from "../drills/localStore"
 import { EMPTY_DRAWING, newDrill } from "../drills/model"
@@ -17,11 +20,17 @@ export function App() {
   const route = useRoute()
   const table = useHistory<Layout>(loadCurrentLayout)
   const [seeded, setSeeded] = useState(false)
+  const { club, retry } = useClub()
+  // Signed-in members see their account. Everyone else sees this device.
+  const store = club.status === "member" ? club.store : localStore
 
   const path = "id" in route ? `${route.page}/${route.id}` : route.page
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [path])
+  useEffect(() => {
+    if (backFromSignIn) go("club")
+  }, [])
   useEffect(() => {
     keepCurrentLayout(table.value)
   }, [table.value])
@@ -39,10 +48,10 @@ export function App() {
   const saveTracedDrill = async (layout: Layout, photo: PreparedPicture | null): Promise<void> => {
     const now = new Date()
     const drill = newDrill({ name: `Table from a photo, ${now.toLocaleDateString()}`, drawing: { ...EMPTY_DRAWING, layout } })
-    await localStore.saveDrill(drill)
+    await store.saveDrill(drill)
     if (photo) {
       const { picture, width, height } = photo
-      await localStore.addImage({ id: newId(), drillId: drill.id, addedAt: now.toISOString(), width, height }, picture)
+      await store.addImage({ id: newId(), drillId: drill.id, addedAt: now.toISOString(), width, height }, picture)
     }
     go(`drills/${drill.id}/edit`)
   }
@@ -51,6 +60,7 @@ export function App() {
   const links = [
     { id: "shots", label: "Shot helper" },
     { id: "drills", label: "Drills" },
+    ...(club.status === "off" ? [] : [{ id: "club", label: "Club" }]),
     { id: "help", label: "Help" },
   ]
 
@@ -67,10 +77,12 @@ export function App() {
       <main>
         {route.page === "shots" && <ShotPage table={table} onTrace={() => go("trace")} />}
         {route.page === "trace" && <TracePage onUse={openLayout} onSaveDrill={saveTracedDrill} />}
+        {route.page === "club" && <ClubPage club={club} retry={retry} />}
         {route.page === "help" && <HelpPage />}
         {seeded &&
+          club.status !== "checking" &&
           (route.page === "drills" || route.page === "drill" || route.page === "edit-drill" || route.page === "new-drill") && (
-            <DrillsPage store={localStore} route={route} go={go} onOpenLayout={openLayout} />
+            <DrillsPage store={store} route={route} go={go} onOpenLayout={openLayout} />
           )}
       </main>
     </>

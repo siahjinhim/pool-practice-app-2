@@ -7,7 +7,7 @@ import { DrawingPicture } from "./DrawingLayer"
 import { NumberBox } from "./DrillEditor"
 import { reachedGoal, type Attempt, type Drill } from "./model"
 import { Pictures } from "./Pictures"
-import type { DrillStore, ListedDrill } from "./store"
+import type { DrillStore, ListedDrill, Visibility } from "./store"
 
 type Props = {
   drill: ListedDrill
@@ -24,6 +24,8 @@ type Props = {
 export function DrillView({ drill, attempts, store, act, onDuplicate, onDelete, onExport, onOpenInShotHelper }: Props) {
   const orientation = useOrientation()
   const [confirming, setConfirming] = useState(false)
+  /** What was just chosen, shown until the club's server has answered. */
+  const [sharingTo, setSharingTo] = useState<Visibility | null>(null)
   const { sharing } = store
   const canDelete = drill.mine || sharing?.isAdmin
   return (
@@ -80,8 +82,13 @@ export function DrillView({ drill, attempts, store, act, onDuplicate, onDelete, 
           <label className="check">
             <input
               type="checkbox"
-              checked={drill.visibility === "public"}
-              onChange={(e) => void act(() => sharing.setVisibility(drill.id, e.target.checked ? "public" : "private"))}
+              checked={(sharingTo ?? drill.visibility) === "public"}
+              onChange={(e) => {
+                if (sharingTo) return
+                const wanted: Visibility = e.target.checked ? "public" : "private"
+                setSharingTo(wanted)
+                void act(() => sharing.setVisibility(drill.id, wanted)).finally(() => setSharingTo(null))
+              }}
             />
             Share with signed-in club members, including its pictures
           </label>

@@ -1,34 +1,10 @@
-import { BadData, readDate, readNumber, readObject, readText } from "../table/parse"
 import { readAll, remove, transact, write } from "../table/database"
-import { readAttempt, readDrill } from "./parse"
+import { readable } from "../table/parse"
+import { readAttempt, readDrill, readImageInfo } from "./parse"
 import type { DrillImage } from "./model"
 import type { DrillStore } from "./store"
 
 type StoredImage = DrillImage & { picture: Blob }
-
-export function readImageInfo(value: unknown): DrillImage {
-  const i = readObject(value, "A picture")
-  return {
-    id: readText(i.id, "A picture", 64),
-    drillId: readText(i.drillId, "A picture", 64),
-    addedAt: readDate(i.addedAt, "A picture's date"),
-    width: readNumber(i.width, "A picture's size", 1, 20_000),
-    height: readNumber(i.height, "A picture's size", 1, 20_000),
-  }
-}
-
-/** Skip damaged entries instead of hiding every good one. They stay in storage. */
-function readable<T>(items: unknown[], read: (item: unknown) => T): T[] {
-  return items.flatMap((item) => {
-    try {
-      return [read(item)]
-    } catch (e) {
-      if (!(e instanceof BadData)) throw e
-      console.warn("Skipped a saved item that could not be read:", e.message)
-      return []
-    }
-  })
-}
 
 /** Drills kept on this device only. */
 export const localStore: DrillStore = {

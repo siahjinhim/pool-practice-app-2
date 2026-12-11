@@ -1,7 +1,7 @@
 import { ballAt, expect, keptLayout, putBall, screenPoint, table, test } from "../support/app"
 
 test("places balls, suggests a shot and sets up the next one", async ({ page }) => {
-  await page.goto("/")
+  await page.goto("./")
   await expect(page.getByText("Place the cue ball and at least one numbered ball.")).toBeVisible()
   await expect(page.getByRole("button", { name: "Suggest a shot" })).toBeDisabled()
   await putBall(page, "cue", { x: 0, y: -0.1 })
@@ -27,7 +27,7 @@ test("places balls, suggests a shot and sets up the next one", async ({ page }) 
 })
 
 test("a moved ball clears old advice, and undo brings the ball back", async ({ page }) => {
-  await page.goto("/")
+  await page.goto("./")
   await putBall(page, "cue", { x: 0, y: 0 })
   await putBall(page, 9, { x: 0.8, y: 0.3 })
   await page.getByRole("button", { name: "Suggest a shot" }).click()
@@ -54,7 +54,7 @@ test("a moved ball clears old advice, and undo brings the ball back", async ({ p
 })
 
 test("dragging a ball off the table removes it", async ({ page }) => {
-  await page.goto("/")
+  await page.goto("./")
   await putBall(page, 3, { x: 0.9, y: 0 })
   const surface = table(page)
   const from = await screenPoint(surface, ballAt(await keptLayout(page), 3))
@@ -73,13 +73,13 @@ test("suggests a kick when the lowest ball is hidden", async ({ page }) => {
     const wall = [-0.06, 0, 0.06].map((y, i) => at(i + 2, 0, y))
     localStorage.setItem("current-layout", JSON.stringify({ balls: [at("cue", -0.4, 0), at(1, 0.5, 0), ...wall] }))
   })
-  await page.goto("/")
+  await page.goto("./")
   await page.getByRole("button", { name: "Suggest a shot" }).click()
   await expect(page.getByTestId("advice").getByRole("heading")).toContainText("kick at the 1 (approximate)")
 })
 
 test("keeps the table and saved layouts after a reload", async ({ page }) => {
-  await page.goto("/")
+  await page.goto("./")
   await page.getByRole("button", { name: "10-ball" }).click()
   await putBall(page, 10, { x: -0.5, y: 0.2 })
   await page.getByText("Saved layouts (0)").click()
@@ -98,7 +98,7 @@ test("keeps the table and saved layouts after a reload", async ({ page }) => {
 })
 
 test("keyboard moves and removes a ball", async ({ page }) => {
-  await page.goto("/")
+  await page.goto("./")
   await page.getByRole("button", { name: "Place the 4 ball" }).focus()
   await page.keyboard.press("Enter")
   await table(page).getByRole("button", { name: /^4 ball/ }).focus()

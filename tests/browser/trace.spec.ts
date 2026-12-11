@@ -26,7 +26,7 @@ async function tapPhoto(page: Page, photo: Camera, pixel: Point): Promise<void> 
 
 async function trace(page: Page, from: "end" | "side"): Promise<void> {
   const photo = PHOTOS[from]
-  await page.goto("/#/trace")
+  await page.goto("./#/trace")
   await page.getByRole("button", { name: from === "end" ? "At an end" : "At a side" }).click()
   const buffer = await drawPhoto(page, photo, BALLS)
   await page.getByLabel("Photo of the table").setInputFiles({ name: "table.png", mimeType: "image/png", buffer })
@@ -61,7 +61,7 @@ test("saves a traced table as a drill, with its photo only when asked", async ({
 })
 
 test("explains crossed corners and files that are not pictures", async ({ page }) => {
-  await page.goto("/#/trace")
+  await page.goto("./#/trace")
   await page.getByRole("button", { name: "At a side" }).click()
   await page.getByLabel("Photo of the table").setInputFiles({ name: "x.jpg", mimeType: "image/jpeg", buffer: Buffer.from("not a picture") })
   await expect(page.getByRole("alert")).toContainText("could not be opened as a picture")

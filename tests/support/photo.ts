@@ -62,3 +62,21 @@ export async function drawPhoto(page: Page, { width, height, toPixel, scaleAt }:
   )
   return Buffer.from(url.slice(url.indexOf(",") + 1), "base64")
 }
+
+/** A plain picture file, as large as you like. */
+export async function plainPicture(page: Page, width: number, height: number): Promise<{ name: string; mimeType: string; buffer: Buffer }> {
+  const url = await page.evaluate(
+    ([w, h]) => {
+      const canvas = document.createElement("canvas")
+      canvas.width = w
+      canvas.height = h
+      const c = canvas.getContext("2d")
+      if (!c) throw new Error("No canvas")
+      c.fillStyle = "#bb3344"
+      c.fillRect(0, 0, w, h)
+      return canvas.toDataURL("image/png")
+    },
+    [width, height] as const,
+  )
+  return { name: "picture.png", mimeType: "image/png", buffer: Buffer.from(url.slice(url.indexOf(",") + 1), "base64") }
+}

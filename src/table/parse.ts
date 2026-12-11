@@ -41,8 +41,9 @@ export function readChoice<T extends string | number>(value: unknown, what: stri
 
 export function readDate(value: unknown, what: string): string {
   const text = readText(value, what, 40)
-  if (Number.isNaN(Date.parse(text))) throw new BadData(`${what} is not a date.`)
-  return text
+  const time = Date.parse(text)
+  if (Number.isNaN(time)) throw new BadData(`${what} is not a date.`)
+  return new Date(time).toISOString()
 }
 
 /** Anywhere on the table or its surround. */
@@ -68,4 +69,17 @@ export function readStrike(value: unknown): CueStrike {
     tipsHigh: readNumber(s.tipsHigh, "The spin", -MAX_TIPS, MAX_TIPS),
     power: readNumber(s.power, "The power", MIN_POWER, MAX_POWER),
   }
+}
+
+/** Skip damaged entries instead of hiding every good one. They stay in storage. */
+export function readable<T>(items: unknown[], read: (item: unknown) => T): T[] {
+  return items.flatMap((item) => {
+    try {
+      return [read(item)]
+    } catch (e) {
+      if (!(e instanceof BadData)) throw e
+      console.warn("Skipped a saved item that could not be read:", e.message)
+      return []
+    }
+  })
 }

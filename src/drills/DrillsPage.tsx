@@ -7,7 +7,7 @@ import { DrillView } from "./DrillView"
 import { copyOfDrill, newDrill, type Attempt, type Drill, type DrillFilter } from "./model"
 import { addStarterDrills } from "./starters"
 import type { DrillStore, ListedDrill } from "./store"
-import { exportDrills, importDrills, LARGEST_IMPORT, readDrillFile } from "./transfer"
+import { copyPictures, exportDrills, importDrills, LARGEST_IMPORT, readDrillFile } from "./transfer"
 
 export type DrillRoute = { page: "drills" } | { page: "drill"; id: string } | { page: "edit-drill"; id: string } | { page: "new-drill" }
 
@@ -143,6 +143,7 @@ export function DrillsPage({ store, route, go, onOpenLayout }: Props) {
             void act(async () => {
               const copy = copyOfDrill(plainDrill(drill))
               await store.saveDrill(copy)
+              await copyPictures(store, drill.id, copy.id)
               go(`drills/${copy.id}`)
             })
           }

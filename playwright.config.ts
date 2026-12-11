@@ -1,6 +1,14 @@
 import { defineConfig, devices } from "@playwright/test"
 
-const phone = devices["Pixel 7"]
+const pixel = devices["Pixel 7"]
+const computer = { viewport: { width: 1440, height: 900 } }
+const phone = { viewport: pixel.viewport, deviceScaleFactor: 2, hasTouch: true, isMobile: true, userAgent: pixel.userAgent }
+
+// The real production build twice, in two folders of one site: once as anyone gets it, once with club settings.
+const site = "http://localhost:4199"
+const alone = `${site}/alone/`
+const club = `${site}/club/`
+const build = (folder: string): string => `npx vite build --mode test-${folder} --outDir dist-test/${folder} --emptyOutDir`
 
 export default defineConfig({
   testDir: "tests/browser",
@@ -8,16 +16,17 @@ export default defineConfig({
   workers: 4,
   reporter: [["list"]],
   // The installed Google Chrome, so that no separate browser has to be downloaded.
-  use: { baseURL: "http://localhost:4199", channel: "chrome", trace: "retain-on-failure" },
-  // The real production build, as members will get it.
+  use: { channel: "chrome", trace: "retain-on-failure" },
   webServer: {
-    command: "npm run build && npx vite preview --port 4199 --strictPort",
-    url: "http://localhost:4199",
+    command: `${build("alone")} && ${build("club")} && npx vite preview --outDir dist-test --port 4199 --strictPort`,
+    url: alone,
     reuseExistingServer: false,
     timeout: 120_000,
   },
   projects: [
-    { name: "computer", use: { viewport: { width: 1440, height: 900 } } },
-    { name: "phone", use: { viewport: phone.viewport, deviceScaleFactor: 2, hasTouch: true, isMobile: true, userAgent: phone.userAgent } },
+    { name: "computer", testIgnore: /club/, use: { ...computer, baseURL: alone } },
+    { name: "phone", testIgnore: /club/, use: { ...phone, baseURL: alone } },
+    { name: "club on a computer", testMatch: /club/, use: { ...computer, baseURL: club } },
+    { name: "club on a phone", testMatch: /club/, use: { ...phone, baseURL: club } },
   ],
 })

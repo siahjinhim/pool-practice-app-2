@@ -10,7 +10,7 @@ import {
   readStrike,
   readText,
 } from "../table/parse"
-import { DIFFICULTIES, DRILL_VERSION, type Attempt, type Drawing, type Drill } from "./model"
+import { DIFFICULTIES, DRILL_VERSION, type Attempt, type Drawing, type Drill, type DrillImage } from "./model"
 
 const readId = (value: unknown): string => {
   const id = readText(value, "An id", 64)
@@ -87,5 +87,16 @@ export function readAttempt(value: unknown): Attempt {
     successes: readNumber(a.successes, "The number of successes", 0, tries),
     tries,
     note: readText(a.note, "The attempt's note", 500),
+  }
+}
+
+export function readImageInfo(value: unknown): DrillImage {
+  const i = readObject(value, "A picture")
+  return {
+    id: readText(i.id, "A picture", 64),
+    drillId: readText(i.drillId, "A picture", 64),
+    addedAt: readDate(i.addedAt, "A picture's date"),
+    width: readNumber(i.width, "A picture's size", 1, 20_000),
+    height: readNumber(i.height, "A picture's size", 1, 20_000),
   }
 }

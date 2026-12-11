@@ -1,6 +1,6 @@
 import { newId } from "./newId"
 import { readAll, remove, write } from "./database"
-import { BadData, readDate, readLayout, readObject, readText } from "./parse"
+import { BadData, readDate, readLayout, readObject, readText, readable } from "./parse"
 import { EMPTY_LAYOUT, type Layout } from "./layout"
 
 export type SavedLayout = { version: 1; id: string; name: string; layout: Layout; savedAt: string }
@@ -18,15 +18,7 @@ function readSavedLayout(value: unknown): SavedLayout {
 }
 
 export async function listLayouts(): Promise<SavedLayout[]> {
-  const found = (await readAll("layouts")).flatMap((item) => {
-    try {
-      return [readSavedLayout(item)]
-    } catch (e) {
-      if (!(e instanceof BadData)) throw e
-      console.warn("Skipped a saved layout:", e.message)
-      return []
-    }
-  })
+  const found = readable(await readAll("layouts"), readSavedLayout)
   return found.sort((a, b) => b.savedAt.localeCompare(a.savedAt))
 }
 

@@ -1,8 +1,7 @@
 import { newId } from "../table/newId"
 import { BadData, readArray, readObject, readText } from "../table/parse"
-import { readImageInfo } from "./localStore"
 import type { Attempt, Drill, DrillImage } from "./model"
-import { readAttempt, readDrill, readVersion } from "./parse"
+import { readAttempt, readDrill, readImageInfo, readVersion } from "./parse"
 import type { DrillStore } from "./store"
 
 /** Saving drills to a file and reading them back. */
@@ -30,18 +29,21 @@ function fromDataUrl(value: unknown): Blob {
   }
 }
 
-/** Everything about the given drills, as the text of a file. */
-export async function exportDrills(store: DrillStore, drills: readonly Drill[]): Promise<string> {
+/** Everything about the given drills, as a file. `extra` is kept in the file for people to read. Importing ignores it. */
+export async function exportDrills(store: DrillStore, drills: readonly Drill[], extra: object = {}): Promise<Blob> {
   const ids = new Set(drills.map((d) => d.id))
   const attempts = (await store.listAttempts()).filter((a) => ids.has(a.drillId))
-  const images = []
+  // Pictures can add up to more than one string may hold, so the file is joined from pieces.
+  const images: string[] = []
   for (const drill of drills) {
     for (const image of await store.listImages(drill.id)) {
-      images.push({ ...image, picture: await toDataUrl(await store.readImage(image)) })
+      images.push(JSON.stringify({ ...image, picture: await toDataUrl(await store.readImage(image)) }))
     }
   }
   const plain = drills.map(readDrill)
-  return JSON.stringify({ kind: FILE_KIND, version: FILE_VERSION, savedAt: new Date().toISOString(), drills: plain, attempts, images })
+  const start = JSON.stringify({ kind: FILE_KIND, version: FILE_VERSION, savedAt: new Date().toISOString(), ...extra, drills: plain, attempts })
+  const pictures = images.flatMap((text, i) => (i === 0 ? [text] : [",", text]))
+  return new Blob([start.slice(0, -1), ',"images":[', ...pictures, "]}"], { type: "application/json" })
 }
 
 /** Check a whole file before anything is saved, so a bad file changes nothing. */
@@ -109,6 +111,19 @@ async function addWithHistory(
 ): Promise<void> {
   const id = (old: string): string => (freshIds ? newId() : old)
   await store.saveDrill(drill)
-  for (const a of attempts) await store.addAttempt({ ...a, id: id(a.id), drillId: drill.id })
-  for (const i of images) await store.addImage({ ...i.info, id: id(i.info.id), drillId: drill.id }, i.picture)
+  try {
+    for (const a of attempts) await store.addAttempt({ ...a, id: id(a.id), drillId: drill.id })
+    for (const i of images) await store.addImage({ ...i.info, id: id(i.info.id), drillId: drill.id }, i.picture)
+  } catch (cause) {
+    // Half a drill would be skipped as "already here" next time, so take it out again.
+    await store.deleteDrill(drill.id).catch(() => undefined)
+    throw cause
+  }
+}
+
+/** Give a copied drill its own copies of the pictures. */
+export async function copyPictures(store: DrillStore, fromDrill: string, toDrill: string): Promise<void> {
+  for (const image of await store.listImages(fromDrill)) {
+    await store.addImage({ ...image, id: newId(), drillId: toDrill }, await store.readImage(image))
+  }
 }

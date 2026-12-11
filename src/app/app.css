@@ -648,6 +648,23 @@ legend {
   flex: 1;
 }
 
+/* Club */
+
+.prose .people {
+  padding: 0;
+  list-style: none;
+}
+.people li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 52px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
 /* Photo tracing */
 
 .photo-frame {

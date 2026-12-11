@@ -1,6 +1,6 @@
-/** Offer some text to the user as a file. */
-export function download(name: string, text: string): void {
-  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }))
+/** Offer a file to the user. */
+export function download(name: string, file: Blob): void {
+  const url = URL.createObjectURL(file)
   const link = document.createElement("a")
   link.href = url
   link.download = name
