@@ -38,7 +38,7 @@ Read [brief.md](brief.md) first, then this page. Ticked items were built and tri
 - [ ] **Blocked:** the real Supabase project, Google sign-in and hosting need your accounts
 
 ### Finish line
-- [ ] Every check passes from a fresh clone
+- [x] Every check passes from a fresh clone
 - [x] Every main flow used at phone and computer sizes, with screenshots looked at
 - [x] Two clean bug-hunting passes in a row
 - [x] `docs/morning-report.md`
@@ -77,7 +77,7 @@ Real Supabase, real Google sign-in, real storage limits, GitHub Actions, GitHub 
 3. Nothing serious. Small fixes: dates now show the month as a word, and "already a member" is shown without technical words.
 4. Nothing serious. One help step was reworded.
 
-Passes 2, 3 and 4 each used 600 new random tables. Passes 3 and 4 also used thousands of random taps, drags and reloads at five screen setups.
+Pass 1 used 1,200 random tables, and passes 3 and 4 used 600 new ones each. Passes 3 and 4 also used thousands of random taps, drags and reloads at five screen setups.
 
 ## Known bugs
 

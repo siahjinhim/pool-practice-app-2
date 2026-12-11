@@ -19,14 +19,14 @@ Open the address it prints, normally http://localhost:5173. Press Ctrl+C to stop
 | Part | How I checked it |
 | --- | --- |
 | Table: drag, tap, undo, frozen balls, saved layouts | Automatic tests, and screenshots at phone and computer sizes |
-| Shot helper: pots, one-rail and two-rail kicks, legal hits, "none found" | Every suggestion was simulated again on 2,400 random awkward tables. Half the answers took under 0.2 seconds, and the slowest about 1 second |
+| Shot helper: pots, one-rail and two-rail kicks, legal hits, "none found" | Every suggestion was simulated again on 2,400 random awkward tables. In the 600 I timed, half the answers took under 0.2 seconds, and the slowest about 1 second |
 | Physics rules in section 4.5 of your brief | 17 tests, all passing |
 | Drills: draw, save, find, practise, pictures, export, import | I built a whole drill by hand at both sizes, and tried damaged files and huge pictures |
 | Photo tracing from an end or a side | Generated photos where the right answer is known. Balls landed about 1 cm off in a typical case |
 | Club: invites, sharing, admin, backup, moving your drills | The real database rules ran on a real Postgres database, behind a stand-in for Supabase |
 | Installing, and opening without internet | Automatic tests in Chrome |
 
-The last full run passed 90 logic tests and 54 browser tests. I then ran four bug-hunting passes. The first two found six bugs, which I fixed and, where practical, covered with tests. The last two found nothing serious.
+From a fresh copy of the public repo, all 90 logic tests and 54 browser tests pass, along with the type checks, linting and the production build. I then ran four bug-hunting passes. The first two found six bugs, which I fixed and, where practical, covered with tests. The last two found nothing serious.
 
 ## 3. What doesn't work, is untested or is blocked
 
@@ -59,6 +59,8 @@ I know of no open bugs.
 The rest are in [progress.md](progress.md).
 
 Outside this folder, the test tool downloaded a browser to `%LOCALAPPDATA%\ms-playwright`. The app does not use it, so you can delete that folder if you don't use Playwright elsewhere.
+
+**One mistake of mine.** A test that presses random keys followed the GitHub link on the Help page. It then clicked and typed made-up text on GitHub's public sign-in pages. That browser was empty and signed out, so your account was not involved. I blocked all outside sites before running it again.
 
 ## 5. What you need to do, in order
 
