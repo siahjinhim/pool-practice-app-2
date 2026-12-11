@@ -40,8 +40,8 @@ export function HelpPage() {
       </table>
       <h2>Copy a table from a photo</h2>
       <ol>
-        <li>On the shot helper page, press Copy a table from a photo, then take or choose one.</li>
-        <li>Say whether you stood at an end or a side of the table.</li>
+        <li>On the shot helper page, press Copy a table from a photo.</li>
+        <li>Say whether you stood at an end or a side of the table, then take or choose the photo.</li>
         <li>Tap the four corner pockets in the order shown.</li>
         <li>Tap where each ball touches the cloth, then choose its number. The magnifier helps you to be exact.</li>
         <li>Drag any ball that landed in the wrong place.</li>

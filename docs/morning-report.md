@@ -19,14 +19,14 @@ Open the address it prints, normally http://localhost:5173. Press Ctrl+C to stop
 | Part | How I checked it |
 | --- | --- |
 | Table: drag, tap, undo, frozen balls, saved layouts | Automatic tests, and screenshots at phone and computer sizes |
-| Shot helper: pots, one-rail and two-rail kicks, legal hits, "none found" | Every suggestion was simulated again on 1,800 random awkward tables. Half the answers took under 0.2 seconds, and the slowest about 1 second |
+| Shot helper: pots, one-rail and two-rail kicks, legal hits, "none found" | Every suggestion was simulated again on 2,400 random awkward tables. Half the answers took under 0.2 seconds, and the slowest about 1 second |
 | Physics rules in section 4.5 of your brief | 17 tests, all passing |
 | Drills: draw, save, find, practise, pictures, export, import | I built a whole drill by hand at both sizes, and tried damaged files and huge pictures |
 | Photo tracing from an end or a side | Generated photos where the right answer is known. Balls landed about 1 cm off in a typical case |
 | Club: invites, sharing, admin, backup, moving your drills | The real database rules ran on a real Postgres database, behind a stand-in for Supabase |
 | Installing, and opening without internet | Automatic tests in Chrome |
 
-RESULTS_LINE
+The last full run passed 90 logic tests and 54 browser tests. I then ran four bug-hunting passes. The first two found six bugs, which I fixed and, where practical, covered with tests. The last two found nothing serious.
 
 ## 3. What doesn't work, is untested or is blocked
 

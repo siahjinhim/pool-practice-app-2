@@ -40,8 +40,8 @@ Read [brief.md](brief.md) first, then this page. Ticked items were built and tri
 ### Finish line
 - [ ] Every check passes from a fresh clone
 - [x] Every main flow used at phone and computer sizes, with screenshots looked at
-- [ ] Two clean bug-hunting passes in a row
-- [ ] `docs/morning-report.md`
+- [x] Two clean bug-hunting passes in a row
+- [x] `docs/morning-report.md`
 
 ## Decisions
 
@@ -73,6 +73,11 @@ Real Supabase, real Google sign-in, real storage limits, GitHub Actions, GitHub 
 
 1. Found and fixed: a one-rail kick could be called a two-rail kick when both balls were frozen to the same rail; a double click made two copies of a drill; on a phone held sideways the answer was below the table.
 2. Found and fixed: two tabs opened together on a first visit doubled the starter drills; blocked browser storage gave an unclear message; a paused club server showed raw web code.
+
+3. Nothing serious. Small fixes: dates now show the month as a word, and "already a member" is shown without technical words.
+4. Nothing serious. One help step was reworded.
+
+Passes 2, 3 and 4 each used 600 new random tables. Passes 3 and 4 also used thousands of random taps, drags and reloads at five screen setups.
 
 ## Known bugs
 
