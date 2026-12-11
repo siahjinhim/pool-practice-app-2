@@ -44,5 +44,5 @@ export const EXAMPLE_LAYOUTS: ExampleLayout[] = [
   example("Balls frozen together", { cue: [-0.2, 0.1], 1: [0.4, 0.2], 2: [0.4 + D, 0.2], 3: [0.9, -0.4] }),
   example("Cue ball frozen to the object ball", { cue: [0.5, 0.2], 1: [0.5 + D * 0.91, 0.2 + D * 0.4146], 2: [0.1, -0.4], 3: [-0.8, 0] }),
   example("Next ball at the far end", { cue: [0.7, 0.2], 1: [1.0, 0.45], 2: [-1.0, 0.4], 3: [-0.8, -0.3] }),
-  example("Last ball, thin cut or bank", { cue: [0.9, 0.5], 10: [0.2, 0.55] }),
+  example("Last ball, close to the rail", { cue: [0.9, 0.5], 10: [0.2, 0.55] }),
 ]

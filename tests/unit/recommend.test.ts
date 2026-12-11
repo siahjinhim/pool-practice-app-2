@@ -80,6 +80,12 @@ describe("recommended shots", () => {
     expect(s.strike.power).toBeLessThanOrEqual(5)
   })
 
+  it("last ball along the rail: stops the cue ball before it can roll up to the side pocket", () => {
+    const s = suggest(exampleNamed("Last ball, close to the rail"))
+    const stop = ballPosition(s.simulation.finalLayout, "cue")
+    expect(stop?.x).toBeGreaterThan(0.2)
+  })
+
   it("prefers a one-rail follow over a many-rail power draw that also gets position", () => {
     const natural = exampleNamed("Short cut with a natural one-rail route")
     const run = { target: 1, next: 2, after: 3 } as const

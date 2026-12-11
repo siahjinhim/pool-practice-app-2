@@ -12,6 +12,12 @@ function cutWords(cut: number): string {
   return "a thin cut"
 }
 
+function spinWords(tipsHigh: number): string {
+  if (tipsHigh >= 1) return "follow"
+  if (tipsHigh <= -1) return "a low hit"
+  return tipsHigh === 0 ? "a centre hit" : "an almost central hit"
+}
+
 const railWords = (n: number): string => (n === 1 ? "one rail" : n === 2 ? "two rails" : `${n} rails`)
 
 /** One short sentence, built from what the simulation did. */
@@ -35,7 +41,7 @@ function explainPot({ layout, target, pocket, cutDegrees, strike, simulation }: 
   const bumped = [...disturbedBalls(simulation, target)]
   if (bumped.length > 0) return `${pot}, but the balls will bump the ${bumped.join(" and ")}, so position is uncertain.`
   const rails = cueBallRails(simulation).after.length
-  const spin = strike.tipsHigh >= 1 ? "follow" : strike.tipsHigh <= -1 ? "a low hit" : "a centre hit"
+  const spin = spinWords(strike.tipsHigh)
   const route = rails === 0 ? "without using a rail" : `off ${railWords(rails)}`
   return `${pot}, and ${spin} brings the cue ball towards the ${next} ${route}.`
 }

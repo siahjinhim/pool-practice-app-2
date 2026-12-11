@@ -6,6 +6,7 @@ import { cueBallRails } from "../src/shots/judge"
 import { explain } from "../src/shots/explain"
 import { recommend } from "../src/shots/recommend"
 import { ShotOverlay, StartingBalls } from "../src/shots/ShotOverlay"
+import { pocketName } from "../src/table/pocketNames"
 import { describePower, describeSpin } from "../src/table/strike"
 import { TableView } from "../src/table/TableView"
 import { EXAMPLE_LAYOUTS } from "./shot-layouts"
@@ -46,7 +47,7 @@ for (const [i, { name, layout }] of EXAMPLE_LAYOUTS.entries()) {
     `- **Power:** ${describePower(s.strike.power)}`,
     `- **Cue ball rails after contact:** ${rails}`,
     `- **Reason shown:** ${explain(s)}`,
-    `- **Then:** ${s.plan.map((p) => `the ${p.target} in the ${p.pocket}`).join(", ") || "no plan"}${s.planNote ? `. ${s.planNote}` : ""}`,
+    `- **Then:** ${s.plan.map((p) => `the ${p.target} in the ${pocketName(p.pocket, "landscape")}`).join(", ") || "no plan"}${s.planNote ? `. ${s.planNote}` : ""}`,
   ]
   if (notes[name]) rows.push(`- **My check:** ${notes[name]}`)
   sections.push(`## ${i + 1}. ${name}\n\n![${name}](shots/${number}.png)\n\n${rows.join("\n")}\n`)

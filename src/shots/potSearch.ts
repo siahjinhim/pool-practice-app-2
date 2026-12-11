@@ -72,12 +72,18 @@ function solveAim(layout: Layout, target: ObjectBallId, option: PotOption, strik
   return aim
 }
 
+/** Only a pocket's opening lets a ball go past the cushion line. */
+function isInPocketMouth(ball: Point): boolean {
+  const pastCushion = Math.abs(ball.x) > CENTRE_LIMIT_X + 0.001 || Math.abs(ball.y) > CENTRE_LIMIT_Y + 0.001
+  return pastCushion || POCKETS.some((p) => distance(p.hole.centre, ball) < p.hole.radius + 1.5 * BALL_RADIUS)
+}
+
 /** Difficulty points for what the cue ball leaves. Null when moving other balls has spoiled a pot that was there. */
 function positionCost(before: Layout, shot: Simulation, run: Run, disturbed: boolean): number | null {
   const w = WEIGHTS.position
   const stop = ballPosition(shot.finalLayout, "cue")
   if (!stop) return w.noNextPot
-  const inJaws = POCKETS.some((p) => distance(p.hole.centre, stop) < p.hole.radius + 1.5 * BALL_RADIUS)
+  const inJaws = isInPocketMouth(stop)
   if (run.next === null) return inJaws ? w.cueBallInJaws : 0
   const best = potOptions(shot.finalLayout, run.next)[0]
   if (!best) {
@@ -159,7 +165,7 @@ export function addErrorCost(layout: Layout, run: Run, candidate: PotCandidate, 
     const shot = simulate(layout, t.strike, t.aimAngle, { recordPaths: false })
     if (wasPocketed(shot, "cue")) scratches++
     else if (!wasPocketed(shot, run.target)) misses++
-    else if (run.next !== null) {
+    else {
       const left = positionCost(layout, shot, run, false) ?? WEIGHTS.position.noNextPot
       lost += left / WEIGHTS.position.noNextPot
     }

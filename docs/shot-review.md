@@ -14,6 +14,7 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Cue ball rails after contact:** 0
 - **Reason shown:** The 9 is almost straight into the top right corner, and this is the safest way to finish.
 - **Then:** no plan. This is the last ball.
+- **My check:** Looks right. Plain centre hit, nothing else to think about.
 
 ## 2. Straight in, next ball behind the cue ball
 
@@ -24,7 +25,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 3/10, soft
 - **Cue ball rails after contact:** 0
 - **Reason shown:** The 1 is almost straight into the top right corner, and a centre hit brings the cue ball towards the 2 without using a rail.
-- **Then:** the 2 in the top-left, the 3 in the bottom-left
+- **Then:** the 2 in the top left corner, the 3 in the bottom left corner
+- **My check:** Looks right. The cue ball stops short and already faces the 2.
 
 ## 3. Straight in, next ball up the table
 
@@ -35,7 +37,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 3/10, soft
 - **Cue ball rails after contact:** 0
 - **Reason shown:** The 1 is almost straight into the top right corner, and a centre hit brings the cue ball towards the 2 without using a rail.
-- **Then:** the 2 in the bottom-right, the 3 in the bottom-middle
+- **Then:** the 2 in the bottom right corner, the 3 in the bottom side pocket
+- **My check:** Looks right.
 
 ## 4. Short cut with a natural one-rail route
 
@@ -45,8 +48,9 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Spin:** half a tip high
 - **Power:** 5/10, medium soft
 - **Cue ball rails after contact:** 1
-- **Reason shown:** The 1 is a medium cut into the top right corner, and a centre hit brings the cue ball towards the 2 off one rail.
-- **Then:** the 2 in the bottom-right, the 3 in the top-left
+- **Reason shown:** The 1 is a medium cut into the top right corner, and an almost central hit brings the cue ball towards the 2 off one rail.
+- **Then:** the 2 in the bottom right corner, the 3 in the top left corner
+- **My check:** Looks right. This is the one-rail shot that must beat a hard five-rail draw, and it does.
 
 ## 5. Nearly straight, next ball awkward
 
@@ -57,7 +61,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 7/10, firm
 - **Cue ball rails after contact:** 1
 - **Reason shown:** The 1 is a slight cut into the top right corner, and a low hit brings the cue ball towards the 2 off one rail.
-- **Then:** the 2 in the top-left, the 3 in the top-left
+- **Then:** the 2 in the top left corner, the 3 in the top left corner
+- **My check:** **Please check.** Power 7 with draw is the hardest hit in this set. The physics is possible, but a real player might accept a longer second shot and hit this one softer.
 
 ## 6. Side pocket shot
 
@@ -68,7 +73,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 3/10, soft
 - **Cue ball rails after contact:** 0
 - **Reason shown:** The 1 is a slight cut into the top side pocket, and a centre hit brings the cue ball towards the 2 without using a rail.
-- **Then:** the 2 in the top-right, the 3 in the bottom-right
+- **Then:** the 2 in the top right corner, the 3 in the bottom right corner
+- **My check:** Looks right.
 
 ## 7. Three-ball run-out
 
@@ -78,8 +84,9 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Spin:** half a tip high
 - **Power:** 5/10, medium soft
 - **Cue ball rails after contact:** 1
-- **Reason shown:** The 7 is a medium cut into the top left corner, and a centre hit brings the cue ball towards the 8 off one rail.
-- **Then:** the 8 in the bottom-left, the 9 in the bottom-right
+- **Reason shown:** The 7 is a medium cut into the top left corner, and an almost central hit brings the cue ball towards the 8 off one rail.
+- **Then:** the 8 in the bottom left corner, the 9 in the bottom right corner
+- **My check:** Looks right.
 
 ## 8. Two-ball finish with the cue ball close
 
@@ -90,7 +97,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 6/10, medium
 - **Cue ball rails after contact:** 0
 - **Reason shown:** The 8 is a slight cut into the bottom right corner, and a low hit brings the cue ball towards the 9 without using a rail.
-- **Then:** the 9 in the top-left
+- **Then:** the 9 in the top left corner
+- **My check:** **Please check.** Three tips low is the app's limit, where a miscue is most likely, and the landing area is long. A softer shot with less draw would leave a longer last ball.
 
 ## 9. Ball frozen to the long rail
 
@@ -101,7 +109,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 4/10, soft
 - **Cue ball rails after contact:** 1
 - **Reason shown:** The 1 is a fairly thin cut into the top right corner, and follow brings the cue ball towards the 2 off one rail.
-- **Then:** the 2 in the top-left, the 3 in the bottom-left
+- **Then:** the 2 in the top left corner, the 3 in the bottom left corner
+- **My check:** **Please check.** The shot itself is standard for a ball on the rail. Real cushions and cloth decide how well it goes, so this is a good one to compare with your table.
 
 ## 10. Ball frozen to the short rail
 
@@ -112,7 +121,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 5/10, medium soft
 - **Cue ball rails after contact:** 2
 - **Reason shown:** The 1 is a fairly thin cut into the top right corner, and a low hit brings the cue ball towards the 2 off two rails.
-- **Then:** the 2 in the bottom-right, the 3 in the bottom-left
+- **Then:** the 2 in the bottom right corner, the 3 in the bottom left corner
+- **My check:** **Please check**, for the same reason as number 9.
 
 ## 11. Cue ball frozen to the rail
 
@@ -123,7 +133,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 4/10, soft
 - **Cue ball rails after contact:** 1
 - **Reason shown:** The 1 is a medium cut into the top right corner, and follow brings the cue ball towards the 2 off one rail.
-- **Then:** the 2 in the bottom-right, the 3 in the top-left
+- **Then:** the 2 in the bottom right corner, the 3 in the top left corner
+- **My check:** Looks possible. On a real table your cue is raised a little here, which the app does not simulate, so treat the two tips of follow as a guide.
 
 ## 12. Full nine-ball layout
 
@@ -134,7 +145,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 6/10, medium
 - **Cue ball rails after contact:** 1
 - **Reason shown:** The 1 is a slight cut into the top right corner, and follow brings the cue ball towards the 2 off one rail.
-- **Then:** the 2 in the bottom-middle, the 3 in the top-right
+- **Then:** the 2 in the bottom side pocket, the 3 in the top right corner
+- **My check:** **Please check.** The shot looks right, but the landing area is large because the table is crowded.
 
 ## 13. Full ten-ball layout
 
@@ -145,7 +157,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 6/10, medium
 - **Cue ball rails after contact:** 2
 - **Reason shown:** The 1 is a medium cut into the bottom left corner, and follow brings the cue ball towards the 2 off two rails.
-- **Then:** the 2 in the bottom-right, the 3 in the top-left
+- **Then:** the 2 in the bottom right corner, the 3 in the top left corner
+- **My check:** **Please check.** The cue ball travels a long way and the landing area is the largest in this set.
 
 ## 14. Obvious scratch to avoid
 
@@ -156,7 +169,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 3/10, soft
 - **Cue ball rails after contact:** 0
 - **Reason shown:** The 1 is almost straight into the top right corner, and a centre hit brings the cue ball towards the 2 without using a rail.
-- **Then:** the 2 in the bottom-middle
+- **Then:** the 2 in the bottom side pocket
+- **My check:** Looks right. The cue ball stops instead of following the 1 into the pocket.
 
 ## 15. Ball hanging in the corner
 
@@ -167,7 +181,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 2/10, very soft
 - **Cue ball rails after contact:** 0
 - **Reason shown:** The 1 is a slight cut into the top right corner, and a centre hit brings the cue ball towards the 2 without using a rail.
-- **Then:** the 2 in the bottom-left, the 3 in the top-left
+- **Then:** the 2 in the bottom left corner, the 3 in the top left corner
+- **My check:** Looks right.
 
 ## 16. Near pocket blocked, use another
 
@@ -177,8 +192,9 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Spin:** two tips low, half a tip right
 - **Power:** 7/10, firm
 - **Cue ball rails after contact:** 1
-- **Reason shown:** The 1 is a thin cut into the bottom right corner, and a low hit brings the cue ball towards the 2 off one rail.
-- **Then:** the 2 in the bottom-right, the 3 in the bottom-middle
+- **Reason shown:** The 1 is a thin cut into the bottom right corner, but the balls will bump the 2, so position is uncertain.
+- **Then:** the 2 in the bottom right corner, the 3 in the bottom side pocket
+- **My check:** **Please check.** It is a thin cut that bumps the 2, so the landing area is a rough guess. The app says so in its reason.
 
 ## 17. Long shot down the rail
 
@@ -189,7 +205,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 4/10, soft
 - **Cue ball rails after contact:** 0
 - **Reason shown:** The 1 is almost straight into the bottom right corner, and a centre hit brings the cue ball towards the 2 without using a rail.
-- **Then:** the 2 in the top-middle, the 3 in the bottom-right
+- **Then:** the 2 in the top side pocket, the 3 in the bottom right corner
+- **My check:** Looks right. It is a long shot, so a small aiming error will miss.
 
 ## 18. Thin cut
 
@@ -200,7 +217,8 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 4/10, soft
 - **Cue ball rails after contact:** 1
 - **Reason shown:** The 1 is a medium cut into the bottom right corner, and a centre hit brings the cue ball towards the 2 off one rail.
-- **Then:** the 2 in the bottom-middle, the 3 in the top-left
+- **Then:** the 2 in the bottom side pocket, the 3 in the top left corner
+- **My check:** Looks right. The app calls this a medium cut, despite the name I gave the layout.
 
 ## 19. One-rail kick, hidden behind a wall
 
@@ -212,6 +230,7 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Cue ball rails after contact:** 1
 - **Reason shown:** The 1 is hidden, and this one-rail kick is the simplest legal hit found.
 - **Then:** no plan
+- **My check:** Looks right for a legal hit. Kicks are approximate.
 
 ## 20. One-rail kick to a ball near the rail
 
@@ -223,6 +242,7 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Cue ball rails after contact:** 0
 - **Reason shown:** The 1 is hidden, and this one-rail kick is the simplest legal hit found.
 - **Then:** no plan
+- **My check:** Looks right for a legal hit. Kicks are approximate.
 
 ## 21. Two-rail kick, both simple rails shut off
 
@@ -234,6 +254,7 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Cue ball rails after contact:** 0
 - **Reason shown:** The 1 is hidden, and this two-rail kick is the simplest legal hit found.
 - **Then:** no plan
+- **My check:** **Please check.** The hit is legal, but it also bumps the 6 and 7. Expect a real two-rail kick to land some way off the line.
 
 ## 22. Seen but not pottable
 
@@ -245,6 +266,7 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Cue ball rails after contact:** 0
 - **Reason shown:** No good pot found on the 1, so this is the simplest legal hit.
 - **Then:** no plan
+- **My check:** Looks right. The app says there is no good pot and shows a legal hit only.
 
 ## 23. Balls frozen together
 
@@ -256,6 +278,7 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Cue ball rails after contact:** 0
 - **Reason shown:** No good pot found on the 1, so this is the simplest legal hit.
 - **Then:** no plan
+- **My check:** Looks right. The app does not look for combinations, as you asked.
 
 ## 24. Cue ball frozen to the object ball
 
@@ -265,8 +288,9 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Spin:** half a tip high
 - **Power:** 4/10, soft
 - **Cue ball rails after contact:** 1
-- **Reason shown:** The 1 is almost straight into the top right corner, and a centre hit brings the cue ball towards the 2 off one rail.
-- **Then:** the 2 in the bottom-middle, the 3 in the top-left
+- **Reason shown:** The 1 is almost straight into the top right corner, and an almost central hit brings the cue ball towards the 2 off one rail.
+- **Then:** the 2 in the bottom side pocket, the 3 in the top left corner
+- **My check:** **Please check.** With the two balls touching, a normal stroke can count as a push or a double hit, depending on your house rules. The app does not judge that.
 
 ## 25. Next ball at the far end
 
@@ -277,15 +301,17 @@ How to read them: the dotted cream line is the cue ball, the solid yellow line i
 - **Power:** 2/10, very soft
 - **Cue ball rails after contact:** 0
 - **Reason shown:** The 1 is a slight cut into the top right corner, and a centre hit brings the cue ball towards the 2 without using a rail.
-- **Then:** the 2 in the top-left, the 3 in the bottom-left
+- **Then:** the 2 in the top left corner, the 3 in the bottom left corner
+- **My check:** Looks simple, but it leaves a shot of about 2 m on the 2. The app prefers that to a longer cue ball route.
 
-## 26. Last ball, thin cut or bank
+## 26. Last ball, close to the rail
 
-![Last ball, thin cut or bank](shots/26.png)
+![Last ball, close to the rail](shots/26.png)
 
 - **Shot:** Pot on the 10
-- **Spin:** two tips high
-- **Power:** 3/10, soft
+- **Spin:** two tips low
+- **Power:** 6/10, medium
 - **Cue ball rails after contact:** 0
 - **Reason shown:** The 10 is almost straight into the top left corner, and this is the safest way to finish.
 - **Then:** no plan. This is the last ball.
+- **My check:** Looks right now. The first version rolled the cue ball up to the side pocket, which was a needless scratch risk. I fixed the scoring and added a test.
