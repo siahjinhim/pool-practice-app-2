@@ -3,7 +3,7 @@ import type { Browser, Page } from "@playwright/test"
 import { newId } from "../../src/table/newId"
 import { expect, test } from "../support/app"
 import { openClubDatabase, type ClubDatabase, type Person } from "../support/clubDatabase"
-import { connect } from "../support/fakeSupabase"
+import { connect, FAKE_URL } from "../support/fakeSupabase"
 import { plainPicture } from "../support/photo"
 
 const person = (name: string): Person => ({ id: newId(), name: `${name} Example`, email: `${name.toLowerCase()}@example.com` })
@@ -148,5 +148,26 @@ test("shows why sign-in did not finish, and keeps working on this device", async
   await expect(page.getByRole("alert")).toContainText("The user did not consent")
   await page.getByRole("link", { name: "Drills" }).click()
   await expect(page.getByRole("listitem")).toHaveCount(10)
+  await club.db.close()
+})
+
+test("explains a paused club server, keeps working on this device, and recovers", async ({ browser, baseURL }) => {
+  const club = await openClub()
+  const bens = await visit(browser, club, ben, baseURL)
+  await expect(bens.getByText("Signed in as Ben Example")).toBeVisible()
+  let paused = true
+  await bens.context().route(`${FAKE_URL}/**`, (route) =>
+    paused
+      ? route.fulfill({ status: 503, headers: { "access-control-allow-origin": "*" }, contentType: "text/html", body: "<html>Paused</html>" })
+      : route.fallback(),
+  )
+  await bens.reload()
+  await expect(bens.getByRole("alert")).toContainText("the club's server may be paused", { timeout: 15_000 })
+  await bens.getByRole("link", { name: "Drills" }).click()
+  await expect(bens.getByRole("listitem")).toHaveCount(10)
+  paused = false
+  await bens.getByRole("link", { name: "Club" }).click()
+  await bens.getByRole("button", { name: "Try again" }).click()
+  await expect(bens.getByText("Signed in as Ben Example")).toBeVisible()
   await club.db.close()
 })

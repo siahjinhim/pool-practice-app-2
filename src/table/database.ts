@@ -7,12 +7,27 @@ let opening: Promise<IDBDatabase> | null = null
 
 function open(): Promise<IDBDatabase> {
   opening ??= new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(NAME, VERSION)
+    const fail = (cause: DOMException | null): void => {
+      opening = null
+      reject(storageError(cause))
+    }
+    let request: IDBOpenDBRequest
+    try {
+      request = indexedDB.open(NAME, VERSION)
+    } catch (cause) {
+      // Some browsers refuse at once when site data is blocked.
+      fail(cause instanceof DOMException ? cause : null)
+      return
+    }
     request.onupgradeneeded = () => {
       const db = request.result
       for (const store of ["drills", "attempts", "images", "layouts"]) db.createObjectStore(store, { keyPath: "id" })
     }
     request.onsuccess = () => {
+      // A phone may close the connection while the app is in the background. Open a new one next time.
+      request.result.onclose = () => {
+        opening = null
+      }
       // Let another tab upgrade the database instead of blocking it.
       request.result.onversionchange = () => {
         request.result.close()
@@ -20,10 +35,7 @@ function open(): Promise<IDBDatabase> {
       }
       resolve(request.result)
     }
-    request.onerror = () => {
-      opening = null
-      reject(storageError(request.error))
-    }
+    request.onerror = () => fail(request.error)
   })
   return opening
 }
@@ -32,7 +44,7 @@ function storageError(cause: DOMException | null): Error {
   if (cause?.name === "QuotaExceededError") {
     return new Error("This device has run out of storage space for the app. Remove some pictures and try again.", { cause })
   }
-  return new Error("The browser could not save or read data. Private browsing can cause this.", { cause })
+  return new Error("The browser could not save or read data. Private browsing or blocked site data can cause this.", { cause })
 }
 
 /** Run one all-or-nothing change or read across the named stores. */

@@ -225,3 +225,26 @@ test("an impatient double click makes only one copy", async ({ page }) => {
   await page.getByRole("link", { name: "All drills" }).click()
   await expect(page.getByRole("listitem")).toHaveCount(11)
 })
+
+test("two tabs opened together on a first visit add the starter drills once", async ({ page, context }) => {
+  const other = await context.newPage()
+  await Promise.all([page.goto("./#/drills"), other.goto("./#/drills")])
+  await expect(page.getByRole("listitem").first()).toBeVisible()
+  await expect(other.getByRole("listitem").first()).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole("listitem")).toHaveCount(10)
+})
+
+test("explains when the browser blocks storage, and the shot helper still opens", async ({ page }) => {
+  await page.addInitScript(() => {
+    const refuse = (): never => {
+      throw new DOMException("denied", "SecurityError")
+    }
+    Object.defineProperty(window, "localStorage", { get: refuse })
+    Object.defineProperty(window, "indexedDB", { value: { open: refuse } })
+  })
+  await page.goto("./")
+  await expect(page.getByRole("heading", { name: "Shot helper" })).toBeVisible()
+  await page.getByRole("link", { name: "Drills" }).click()
+  await expect(page.getByRole("alert")).toContainText("blocked site data can cause this")
+})

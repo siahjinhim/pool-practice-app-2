@@ -22,6 +22,12 @@ const SEEDED = "starter-drills-added"
 
 /** On the very first visit, start with the starter drills instead of an empty page. */
 export async function addStartersOnFirstVisit(store: DrillStore): Promise<void> {
+  // Two tabs opened together must not both add them. Locks are missing on pages without https.
+  if ("locks" in navigator) await navigator.locks.request(SEEDED, () => seed(store))
+  else await seed(store)
+}
+
+async function seed(store: DrillStore): Promise<void> {
   try {
     if (localStorage.getItem(SEEDED) !== null) return
     localStorage.setItem(SEEDED, "yes")
